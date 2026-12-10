@@ -1,4 +1,4 @@
-// Sambidhancheck: the project page. Hero crossfade, entrances, the menu, and the reader of every article and schedule.
+// Sambidhancheck: the project page. Entrances, the menu, and the reader of every article and schedule.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, el = document) => el.querySelector(s);
@@ -13,25 +13,6 @@
     menu.setAttribute("aria-expanded", open);
   });
   links.addEventListener("click", e => { if (e.target.closest("a")) { links.classList.remove("open"); menu.setAttribute("aria-expanded", false); } });
-
-  /* ---------- hero: the same first page in three editions ---------- */
-  const frames = $$(".hero-view .frame");
-  const caption = $("[data-caption]");
-  const captions = [
-    "Page one, as promulgated on 3 Asoj 2072.",
-    "Page one after the First Amendment, as the Ministry of Law printed it in 2073.",
-    "Page one in the Law Commission's edition of Bhadra 2081, listing both amendments.",
-  ];
-  if (!reduce && frames.length > 1) {
-    let k = 0;
-    setInterval(() => {
-      if (document.hidden) return;
-      frames[k].classList.remove("is-on");
-      k = (k + 1) % frames.length;
-      frames[k].classList.add("is-on");
-      caption.textContent = captions[k];
-    }, 6400);
-  }
 
   /* ---------- entrances ---------- */
   const risers = $$("[data-rise]");
