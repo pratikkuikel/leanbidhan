@@ -44,6 +44,28 @@ in an Act, a few words and spelling. In [`Leanbidhan/Findings.lean`](Leanbidhan/
 - **The Second Amendment changed no words.** The Schedule 3 it puts in has the letters of 2072
   (`second_amendment_same_words`); what is new is the emblem's picture, with the map adopted in 2077.
 
+## What Lean does here, and what it does not
+
+Lean is used here as a checker of exact text, not as a logic of the law. Each article is its letters, and
+every theorem about the Constitution is a computation on those letters:
+
+- each amendment's edit finds the words it replaces, and the edits give the Ministry's current text
+  (`constitution_ok`, `schedules_ok`);
+- each `cite` and each finding's words are, or are not, in the article on that day.
+
+About 20 of the theorems are general: they prove the checker correct for every input (`Text.contains_iff`,
+`Op.run_splice`, `Text.squeeze_bytes`, `Article.ok_sound`). The rest are those computations.
+
+Lean found none of the findings. `tools/compare.py` and `tools/amendments.py` found the differences, each
+was read one by one and the main ones checked on page images, and `tools/gen_lean.py` wrote them into Lean from the same
+data. Lean does not read the PDFs either: the decoder does, and Lean takes its text as given.
+
+A careful script with assertions would mostly do the same. What Lean adds is that the comparison code is
+proved correct, every claim is a statement anyone can re-check with `lake build`, and
+`tools/audit.sh` shows no proof is unfinished and no axiom beyond Lean's standard three is used. Rules
+written as logic (Article 100(4)'s limits on votes of no confidence, Article 274's two-thirds) would use
+Lean for more, but they are not modelled here, and turning words into rules is a reading Lean cannot check.
+
 ## How it works
 
 **Getting the text out.** Nepali government PDFs label many letters wrongly in their text layer: ह, त and व
