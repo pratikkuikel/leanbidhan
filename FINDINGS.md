@@ -2,6 +2,8 @@
 
 Each item was found by comparing decoded texts (`tools/extract.py`, `tools/amendments.py`, `tools/compare.py`). Items marked **seen on page** were also checked against a rendered image of the PDF. Items marked **in Lean** are also theorems in `Leanbidhan/Findings.lean`, checked by Lean's kernel against the texts in `Leanbidhan/Const` and `Leanbidhan/Editions`.
 
+**In short:** the Ministry of Law's current text is the 2072 text with both amendments made, letter for letter. The differences are small. Only one, the Law Commission's Article 286(5), is a clause worded differently, and its rules read much the same as the Act's. The First Amendment Act quotes Article 84 with one extra word. The rest are single words, spelling, typing and dates.
+
 ## Sources
 
 All in `sources/`, with address and sha256 in `sources/MANIFEST.json`.
@@ -20,7 +22,7 @@ The two copies of the original agree on all 308 articles, apart from the dotted 
 
 Letters are compared with spaces taken out, and with a hyphen (-) read as the dash (–) the Ministry's texts use everywhere: the Second Amendment Act and the Law Commission sometimes type the dash as a hyphen.
 
-## 1. The Law Commission prints an Article 286(5) that no one enacted. Seen on page; in Lean.
+## 1. The Law Commission's Article 286(5) is not the First Amendment's wording. Seen on page; in Lean.
 
 The Law Commission's current text (PDF pages 153–154) prints:
 
@@ -30,6 +32,8 @@ Its footnote says "पहिलो संशोधनद्वारा सं�
 
 > (५) निर्वाचन क्षेत्र निर्धारण आयोगबाट यस धारा बमोजिम निर्वाचन क्षेत्र निर्धारण गर्दा धारा ८४ को उपधारा (१) को खण्ड (क) को अधीनमा रही प्रतिनिधित्वको लागि जनसंख्यालाई मुख्य र भूगोललाई दोस्रो आधार मानी संघीय कानून बमोजिम प्रदेशमा निर्वाचन क्षेत्र निर्धारण गरिनेछ र प्रदेशभित्र रहेका प्रत्येक जिल्लामा कम्तीमा एक निर्वाचन क्षेत्र रहनेछन् ।
 
+The two say much the same: population first, and at least one constituency per district. The Law Commission's has no reference to Article 84(1)(क) or to federal law, and counts the districts as they stood when the Constitution began.
+
 In Lean: `Findings.not_in_2072`, `Findings.not_after_first` and `Findings.lc_lacks_enacted_286`.
 
 The 2072 original was different again. The Ministry of Law's consolidated texts (2073, and today's) both match the Act. The Law Commission's wording may come from the amendment bill as first tabled. That is a guess: it still needs checking against the Gazette and Parliament's record of the bill.
@@ -38,7 +42,7 @@ The 2072 original was different again. The Ministry of Law's consolidated texts 
 
 The Act says "जनजाती, मधेशी, थारु … रुपले … **राज्यका** निकायमा". The Law Commission prints "जनजाति, मधेसी, थारू … रूपले … **राज्यको** निकायमा". Its Article 84(1)(क) also drops "का" from "विशिष्टताका आधारमा". In Lean: `Findings.lc_42_reads` and `Findings.act_42_reads`.
 
-## 3. The Law Commission respelled the Constitution. In Lean, as a list of articles.
+## 3. The Law Commission's spelling. In Lean, as a list of articles.
 
 There are 91 changes in 49 articles, none of them made by any amendment. ं before क/ख/ग/घ becomes ङ्: संकटकाल → सङ्कटकाल, अपांगता → अपाङ्गता, लिंग → लिङ्ग, मूल्यांकन → मूल्याङ्कन. It is the same word in a different spelling, but it is not the enacted text.
 
@@ -59,9 +63,9 @@ For example: "मन्त्रिपरिषद्गठन" → "मन्�
   - "कार्र्यमा", with the reph doubled.
 - The heading of Article 135 has no full stop after the number.
 
-## 6. The First Amendment misquotes Article 84. In Lean.
+## 6. The First Amendment quotes Article 84 with an extra word. In Lean.
 
-Section 3 of the First Amendment Act replaces, in Article 84(1)(क), the words “भूगोल र जनसंख्याको आधारमा”. The 2072 text says "भूगोल र जनसंख्या आधारमा", without "को". The words the Act quotes are not in the article at all. The Ministry's later texts show the replacement made anyway, so the history takes out the words that were actually there (`MISQUOTED` in `tools/amendments.py`).
+Section 3 of the First Amendment Act replaces, in Article 84(1)(क), the words “भूगोल र जनसंख्याको आधारमा”. The 2072 text says "भूगोल र जनसंख्या आधारमा", without "को". The words the Act quotes are not in the article at all. What was meant is clear: the Ministry's later texts show the replacement made anyway, so the history takes out the words that were actually there (`MISQUOTED` in `tools/amendments.py`).
 
 In Lean: `Findings.first_amendment_misquotes_84` (the Act's words are nowhere in Article 84 the day before) and `Findings.what_84_said`.
 
@@ -69,7 +73,7 @@ In Lean: `Findings.first_amendment_misquotes_84` (the Act's words are nowhere in
 
 The Second Amendment's own text says "राजपत्रमा प्रकाशित मिति २०७७।०३।१८". The Law Commission's table gives "प्रमाणीकरण र प्रकाशन मिति २०७७।०३।०४".
 
-## 8. The Second Amendment changed a picture, not words. In Lean.
+## 8. The Second Amendment changed the emblem's picture, not its words. In Lean.
 
 Section 2 of the Second Amendment Act replaces Schedule 3, the national emblem, with "the Schedule 3 attached", which the Act prints after its sections. Its words are the words of the 2072 Schedule 3: heading, the article it belongs to (धारा ९ को उपधारा (२)), title and note. Only the Act types the heading as "अनुसूची-३", with a hyphen. What the Act replaces is the emblem drawn in the schedule, with the map of Nepal adopted in 2077, which takes in Limpiyadhura, Lipulekh and Kalapani. Lean reads text, not pictures, so the change itself is outside what it checks.
 
@@ -83,7 +87,7 @@ The emblems on the project's page are the pictures in the Ministry's PDFs: the 2
 
 Comparing letters, all nine of the Law Commission's schedules differ from the law (`lcSchedules_differs`). Two changes are in the words:
 
-- **The national anthem loses a dot.** Schedule 2 opens "सयौं थुँगा फूलका" in the law. The Law Commission prints "सयौ थुँगा फूलका" (PDF page 172), and "सयौं" is nowhere in its Schedule 2. In Lean: `Findings.anthem`, `Findings.anthem_lc` and `Findings.anthem_lc_lacks`.
+- **The anthem's first word.** Schedule 2 opens "सयौं थुँगा फूलका" in the law. The Law Commission prints "सयौ थुँगा फूलका" (PDF page 172), and "सयौं" is nowhere in its Schedule 2. In Lean: `Findings.anthem`, `Findings.anthem_lc` and `Findings.anthem_lc_lacks`.
 - **Schedule 6, item 1, the provinces' first power**, is "प्रदेश प्रहरी प्रशासन र शान्ति सुरक्षा" in the law. The Law Commission prints "प्रदेशको प्रहरी प्रशासन र शान्ति सुरक्षा" (PDF page 179). In Lean: `Findings.province_police`, `Findings.province_police_lc` and `Findings.province_police_law`.
 
 The rest is spelling and layout:

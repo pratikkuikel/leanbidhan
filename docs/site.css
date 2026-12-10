@@ -269,6 +269,8 @@ code { font: 0.92em/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:
   .close-about { grid-column: 1 / 7; }
   .close-nav { grid-column: 8 / -1; }
   .close-credits { grid-column: 1 / -1; }
+  .findings-head h2, .findings-head p { grid-column: 1 / -1; }
+  .findings-head p { margin-top: 20px; }
 }
 
 /* ---------- the phone: its own composition ---------- */
@@ -320,6 +322,7 @@ code { font: 0.92em/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:
   .stair { row-gap: 40px; }
   .step { grid-column: 1 / -1; padding-left: calc((var(--at) - 1) / 2 * 6vw); }
   .step h2, .step .line { white-space: normal; }
+  .js .how [data-rise] > * { opacity: 1; transform: none; transition: none; }
 
   .answers { columns: 1; }
   .answers p { margin-bottom: 18px; }

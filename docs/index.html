@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Mukta:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=a8ea921f65">
+<link rel="stylesheet" href="site.css?v=c5972541c3">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -38,7 +38,7 @@
   </figure>
   <div class="hero-text">
     <h1 id="title"><span>Nepal's Constitution,</span> <span>checked in Lean</span></h1>
-    <p class="standfirst">Leanbidhan replays the Constitution of 2072 through its amendments in Lean, a proof checker, letter by letter. Then it shows where the official editions print words the law does not have.</p>
+    <p class="standfirst">Leanbidhan replays the Constitution of 2072 through both amendments in Lean, a proof checker, letter by letter. The Ministry of Law's text matches; the Law Commission's differs, mostly in spelling.</p>
     <p class="hero-caption" id="hero-caption"><span data-caption>Page one, as promulgated on 3 Asoj 2072.</span></p>
   </div>
   <div class="hero-cards">
@@ -48,7 +48,7 @@
     </a>
     <a class="card" href="#finding-84">
       <img src="assets/card-84-act.jpg" width="834" height="557" alt="The First Amendment Act, section 3, quoting the words भूगोल र जनसंख्याको आधारमा.">
-      <span class="card-bar"><span>The Article 84 misquote</span><span aria-hidden="true">→</span></span>
+      <span class="card-bar"><span>Article 84(1)(<span lang="ne">क</span>)</span><span aria-hidden="true">→</span></span>
     </a>
   </div>
 </section>
@@ -115,16 +115,16 @@
 <section class="findings" id="findings" aria-labelledby="findings-title">
   <div class="findings-head" data-rise>
     <h2 id="findings-title">What the texts show</h2>
-    <p>Six places where the official texts do not agree, and what the Second Amendment changed. Each is in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">FINDINGS.md</a> with the pages it rests on; all but the last are also theorems in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>, which Lean checks against the texts. <del>Struck</del> words are the law's; <ins>underlined</ins> words are not.</p>
+    <p>The Ministry of Law's current text is the 2072 text with both amendments made, letter for letter. The differences below are small: one clause worded differently, a slip in an Act, a few words and spelling. Each is in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">FINDINGS.md</a> with the pages it rests on; all but the last are also theorems in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>. <del>Struck</del> words are the law's; <ins>underlined</ins> words are not.</p>
   </div>
   <div class="finding-list">
     <article class="finding" id="finding-286" data-rise>
       <div class="finding-claim">
-        <h3>The Law Commission prints a 286(5) no one enacted</h3>
+        <h3>Article 286(5) is worded differently</h3>
         <p class="finding-source">Law Commission edition, Bhadra 2081</p>
       </div>
       <div class="finding-body">
-        <p>Article 286(5) in the Commission's edition has a clause that was not in the 2072 text, and the First Amendment did not put it there. The words the Amendment did put in are not in the Commission's article at all.</p>
+        <p>The First Amendment rewrote Article 286(5), on how constituencies are drawn. The Law Commission prints other words: population first and at least one constituency per district, as in the Act, but without its reference to Article 84(1)(क) or to federal law. The rules read much the same; the words are not the Act's.</p>
         <div class="compare">
           <div class="side"><p class="side-label">Put in by the First Amendment</p><p class="side-text" lang="ne">धारा ८४ को उपधारा (१) को खण्ड (क) को अधीनमा रही …</p></div>
           <div class="side"><p class="side-label">Printed by the Law Commission</p><p class="side-text" lang="ne">(क) मुख्य रुपमा जनसंख्यालाई आधार मानी …</p></div>
@@ -134,11 +134,11 @@
     </article>
     <article class="finding" id="finding-84" data-rise>
       <div class="finding-claim">
-        <h3>The First Amendment misquotes Article 84</h3>
+        <h3>An extra को in the First Amendment</h3>
         <p class="finding-source">First Amendment Act, Falgun 2072</p>
       </div>
       <div class="finding-body">
-        <p>Section 3 of the Act replaces some words in Article 84(1)(क). The words it quotes, with को, are not in the article anywhere. The history takes out the words that were actually there.</p>
+        <p>Section 3 of the Act replaces some words in Article 84(1)(क) and quotes them with को, which the article does not have. What was meant is clear, so the replay takes out the words that are there.</p>
         <div class="compare">
           <div class="side"><p class="side-label">Quoted by the Act</p><p class="side-text" lang="ne">भूगोल र जनसंख्या<ins>को</ins> आधारमा</p></div>
           <div class="side"><p class="side-label">What Article 84 said</p><p class="side-text" lang="ne">भूगोल र जनसंख्या आधारमा</p></div>
@@ -148,11 +148,11 @@
     </article>
     <article class="finding" id="finding-42" data-rise>
       <div class="finding-claim">
-        <h3>Article 42(1) is not the Act's wording</h3>
+        <h3>Article 42(1): one word ending</h3>
         <p class="finding-source">Law Commission edition, Bhadra 2081</p>
       </div>
       <div class="finding-body">
-        <p>The First Amendment rewrote Article 42(1). The Law Commission's version changes one of its words, and spells several others differently.</p>
+        <p>The Law Commission prints the First Amendment's Article 42(1) with का changed to को in one word, and some others spelled differently. The meaning is the same.</p>
         <div class="compare">
           <div class="side"><p class="side-label">The Act</p><p class="side-text" lang="ne">राज्य<del>का</del> निकायमा</p></div>
           <div class="side"><p class="side-label">The Law Commission</p><p class="side-text" lang="ne">राज्य<ins>को</ins> निकायमा</p></div>
@@ -162,11 +162,11 @@
     </article>
     <article class="finding" id="finding-anthem" data-rise>
       <div class="finding-claim">
-        <h3>The anthem loses a dot</h3>
+        <h3>The anthem and Schedule&nbsp;6</h3>
         <p class="finding-source">Law Commission edition, Bhadra 2081, Schedule 2</p>
       </div>
       <div class="finding-body">
-        <p>The national anthem in Schedule 2 opens with सयौं. The Commission prints सयौ, without the dot, and has no सयौं anywhere. In Schedule 6 it gives the provinces' first power as प्रदेशको प्रहरी प्रशासन, where the law says प्रदेश प्रहरी प्रशासन.</p>
+        <p>The national anthem in Schedule 2 opens with सयौं; the Law Commission prints सयौ. In Schedule 6 it has प्रदेशको प्रहरी प्रशासन where the law has प्रदेश प्रहरी प्रशासन. Two words in all nine schedules; the rest is spelling and layout.</p>
         <div class="compare">
           <div class="side"><p class="side-label">The law</p><p class="side-text" lang="ne"><del>सयौं</del> थुँगा फूलका</p></div>
           <div class="side"><p class="side-label">The Law Commission</p><p class="side-text" lang="ne"><ins>सयौ</ins> थुँगा फूलका</p></div>
@@ -176,11 +176,11 @@
     </article>
     <article class="finding" id="finding-spelling" data-rise>
       <div class="finding-claim">
-        <h3>The Constitution, respelled</h3>
+        <h3>Spelling</h3>
         <p class="finding-source">Law Commission edition, Bhadra 2081</p>
       </div>
       <div class="finding-body">
-        <p>Before क, ख, ग and घ, the Commission writes ङ् where the law has a dot above the line. One conversion went wrong, 11 times. Counting every difference, its letters are not the law's in the preamble, 61 articles and all nine schedules.</p>
+        <p>Before क, ख, ग and घ, the Law Commission writes ङ् where the law has the dot above the line. Both spellings are in use. Converting लैंगिक went wrong 11 times. Counting spelling, its letters differ from the law's in the preamble, 61 articles and all nine schedules.</p>
         <div class="compare">
           <div class="side"><p class="side-label">The law</p><p class="side-text" lang="ne"><del>संकटकाल</del> · <del>लैंगिक</del></p></div>
           <div class="side"><p class="side-label">The Law Commission</p><p class="side-text" lang="ne"><ins>सङ्कटकाल</ins> · <ins>लैंङ्गिक</ins></p></div>
@@ -190,11 +190,11 @@
     </article>
     <article class="finding" id="finding-emblem" data-rise>
       <div class="finding-claim">
-        <h3>The Second Amendment changed a picture, not words</h3>
+        <h3>Schedule 3: same words, new emblem</h3>
         <p class="finding-source">Second Amendment Act, 2077, section 2</p>
       </div>
       <div class="finding-body">
-        <p>The Act replaces Schedule 3, the national emblem. The schedule it puts in has the same words as the one of 2072. What is new is the emblem drawn in it, with the map of Nepal adopted in 2077, which takes in Limpiyadhura, Lipulekh and Kalapani.</p>
+        <p>The Second Amendment replaces Schedule 3, the national emblem. The schedule it puts in has the same words as that of 2072. The change is the emblem drawn in it, with the map of Nepal adopted in 2077, which takes in Limpiyadhura, Lipulekh and Kalapani. Lean does not compare pictures.</p>
         <div class="compare emblems">
           <figure class="side"><img src="assets/emblem-2072.png" width="229" height="195" loading="lazy" alt="The national emblem of Nepal as promulgated in 2072"><figcaption class="side-label">As promulgated, 2072</figcaption></figure>
           <figure class="side"><img src="assets/emblem-2077.png" width="331" height="287" loading="lazy" alt="The national emblem of Nepal as the Second Amendment printed it in 2077"><figcaption class="side-label">The Second Amendment, 2077</figcaption></figure>

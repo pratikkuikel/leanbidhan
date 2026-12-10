@@ -26,21 +26,23 @@ a search that finds nothing is a proof that the words are nowhere in it.
 
 ## What it found
 
-In [`Leanbidhan/Findings.lean`](Leanbidhan/Findings.lean), checked by the kernel, and in [FINDINGS.md](FINDINGS.md):
+The Ministry of Law's current text is the 2072 text with both amendments made, letter for letter
+(`constitution_ok`, `schedules_ok`). The differences found are small: one clause worded differently, a slip
+in an Act, a few words and spelling. In [`Leanbidhan/Findings.lean`](Leanbidhan/Findings.lean) and
+[FINDINGS.md](FINDINGS.md):
 
-- **The Law Commission prints an Article 286(5) that no one enacted.** Its clause beginning
-  "मुख्य रुपमा जनसंख्यालाई आधार मानी" was neither in the 2072 text nor put there by the First Amendment, and
-  the words the First Amendment did put there are not in the Law Commission's article at all.
-- **The First Amendment misquotes Article 84.** Section 3 replaces “भूगोल र जनसंख्याको आधारमा”. The 2072 text
-  says "भूगोल र जनसंख्या आधारमा", without "को".
-- **The Law Commission's Article 42(1) is not the Act's wording**: "राज्यको निकायमा" for the Act's "राज्यका निकायमा".
-- **The Law Commission's national anthem loses a dot**: Schedule 2 opens "सयौं थुँगा फूलका" in the law and
-  "सयौ थुँगा फूलका" in its edition. Its Schedule 6 also gives the provinces' first power as
-  "प्रदेशको प्रहरी प्रशासन" for the law's "प्रदेश प्रहरी प्रशासन".
-- **The Second Amendment changed a picture, not words.** The Schedule 3 it puts in has the letters of the
-  Schedule 3 of 2072 (`second_amendment_same_words`); the new emblem carries the map of Nepal adopted in 2077.
-- **The Law Commission respelled the Constitution** (संकटकाल → सङ्कटकाल and about 90 more), and turned
-  "लैंगिक" into "लैंङ्गिक" 11 times.
+- **Article 286(5) is worded differently in the Law Commission's edition.** It is not the First Amendment's
+  wording: population first and at least one constituency per district, as in the Act, but without its
+  reference to Article 84(1)(क) or to federal law. The rules read much the same.
+- **The First Amendment quotes Article 84 with an extra word.** Section 3 replaces “भूगोल र जनसंख्याको आधारमा”;
+  the 2072 text says "भूगोल र जनसंख्या आधारमा", without "को".
+- **One word ending in Article 42(1):** the Law Commission has "राज्यको निकायमा" for the Act's "राज्यका निकायमा".
+- **Two words in the schedules:** the Law Commission's anthem opens "सयौ" for the law's "सयौं", and its
+  Schedule 6 has "प्रदेशको प्रहरी प्रशासन" for "प्रदेश प्रहरी प्रशासन".
+- **Spelling:** the Law Commission writes ङ् where the law has the dot (संकटकाल → सङ्कटकाल, about 90 times), and
+  11 times turned "लैंगिक" into "लैंङ्गिक".
+- **The Second Amendment changed no words.** The Schedule 3 it puts in has the letters of 2072
+  (`second_amendment_same_words`); what is new is the emblem's picture, with the map adopted in 2077.
 
 ## How it works
 
