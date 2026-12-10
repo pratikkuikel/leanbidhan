@@ -5,3 +5,4 @@ sources/**/*.pdf
 sources/**/*.doc
 sources/**/*.docx
 extract/
+.taste-skill/

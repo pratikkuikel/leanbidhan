@@ -3,6 +3,8 @@
 The Constitution of Nepal and its amendments, as code that Lean, a proof checker, can check.
 *Lean* + *बिधान* (constitution).
 
+**Website, with a reader for every article:** https://pratikkuikel.github.io/leanbidhan/
+
 The text promulgated on 3 Asoj 2072 is replayed through every amendment, edit by edit. Lean checks that each
 edit finds the exact words it takes out, and that the result is today's text, letter for letter. Then the
 texts can be questioned: a `cite` fails to compile if the words are not in the article on that day, and
@@ -76,6 +78,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python tools/extract.py      # sources/ -> data/: decode, split, compare
 .venv/bin/python tools/amendments.py   # data/amendments.json: the edits, read from the Acts
 .venv/bin/python tools/gen_lean.py     # data/ -> Leanbidhan/Const, Leanbidhan/Editions
+.venv/bin/python tools/gen_site.py     # data/ -> docs/data/articles.json, for the website's reader
 lake build
 bash tools/audit.sh                    # no sorry, no native_decide, only Lean's standard axioms
 ```

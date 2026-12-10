@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leanbidhan: Nepal's Constitution, checked in Lean</title>
+<meta name="description" content="The Constitution of Nepal 2072 replayed through its amendments in Lean, a proof checker, letter by letter, with the places where official editions differ from the law.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Mukta:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="wordmark" href="#top">Leanbidhan <span lang="ne">लीनबिधान</span></a>
+  <nav class="links" id="links" aria-label="Sections">
+    <a href="#findings">Findings</a>
+    <a href="#reader">Reader</a>
+    <a href="#how">How it works</a>
+    <a href="#questions">Questions</a>
+    <a href="https://github.com/pratikkuikel/leanbidhan">GitHub</a>
+  </nav>
+  <button class="menu-word" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <a class="button" href="#reader">Open the reader</a>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="title">
+  <figure class="hero-view" aria-describedby="hero-caption">
+    <img class="frame is-on" src="assets/hero-2072.jpg" width="1517" height="1662" alt="The first page of the Constitution of Nepal as promulgated: the title नेपालको संविधान, the date २०७२।०६।०३ and the preamble.">
+    <img class="frame" src="assets/hero-2073.jpg" width="1517" height="1662" alt="The same first page after the First Amendment, with a line recording the amendment of २०७२।११।१६." loading="lazy">
+    <img class="frame" src="assets/hero-2081.jpg" width="1529" height="1673" alt="The same first page in the Law Commission's edition of 2081, listing both amendments." loading="lazy">
+  </figure>
+  <div class="hero-text">
+    <h1 id="title"><span>Nepal's Constitution,</span> <span>checked in Lean</span></h1>
+    <p class="standfirst">Leanbidhan replays the Constitution of 2072 through its amendments in Lean, a proof checker, letter by letter. Then it shows where the official editions print words the law does not have.</p>
+    <p class="hero-caption" id="hero-caption"><span data-caption>Page one, as promulgated on 3 Asoj 2072.</span></p>
+  </div>
+  <div class="hero-cards">
+    <a class="card" href="#finding-286">
+      <img src="assets/card-286-lc.jpg" width="1001" height="667" alt="The Law Commission's edition, page 154: clause (क) of Article 286(5), beginning मुख्य रुपमा जनसंख्यालाई आधार मानी.">
+      <span class="card-bar"><span>Article 286(5)</span><span aria-hidden="true">→</span></span>
+    </a>
+    <a class="card" href="#finding-84">
+      <img src="assets/card-84-act.jpg" width="834" height="557" alt="The First Amendment Act, section 3, quoting the words भूगोल र जनसंख्याको आधारमा.">
+      <span class="card-bar"><span>The Article 84 misquote</span><span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="checked" aria-labelledby="checked-title">
+  <h2 id="checked-title" data-rise>What is checked</h2>
+  <div class="names" data-rise>
+    <ul>
+      <li class="kind">The text</li>
+      <li>The preamble</li>
+      <li>308 articles</li>
+      <li>35 Parts</li>
+      <li>Every letter, spaces aside</li>
+    </ul>
+    <ul>
+      <li class="kind">The amendments</li>
+      <li>First Amendment, 2072</li>
+      <li>Article 42(1)</li>
+      <li>Article 84(1)(<span lang="ne">क</span>)</li>
+      <li>Article 286(5)</li>
+      <li>Article 286(6)</li>
+      <li>Second Amendment, 2077: Schedule 3, not yet</li>
+    </ul>
+    <ul>
+      <li class="kind">The editions</li>
+      <li>Ministry of Law, 2072 Word file</li>
+      <li>Ministry of Law, 2072 PDF</li>
+      <li>Ministry of Law, 2073 consolidated</li>
+      <li>Ministry of Law, current text</li>
+      <li>Law Commission, Bhadra 2081</li>
+    </ul>
+    <ul>
+      <li class="kind">The proofs</li>
+      <li>109 theorems and citations</li>
+      <li>No unfinished proof</li>
+      <li>Lean's three standard axioms</li>
+      <li>Built in 47 seconds</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title" data-rise>Where the words come from</h2>
+  <div class="band" data-rise>
+    <figure class="panel" style="--grow:5">
+      <img src="assets/nepalese-constituent-assembly-building.jpg" width="1600" height="717" loading="lazy" alt="The gate of the Birendra International Convention Centre in New Baneshwor, Kathmandu, with Nepal's flag above it.">
+      <figcaption class="panel-title">Promulgated in Baneshwor, 3 Asoj 2072</figcaption>
+    </figure>
+    <figure class="panel" style="--grow:2">
+      <img src="assets/page-act.jpg" width="981" height="1334" loading="lazy" alt="The First Amendment Act, 2072, its one printed page.">
+    </figure>
+    <figure class="panel" style="--grow:3">
+      <img src="assets/singha-durbar.jpg" width="1600" height="1200" loading="lazy" alt="The main gate of Singha Durbar, Kathmandu, in 2015.">
+    </figure>
+    <figure class="panel" style="--grow:2">
+      <img src="assets/page-lc-153.jpg" width="1084" height="1605" loading="lazy" alt="Page 153 of the Law Commission's edition, where Article 286 begins.">
+    </figure>
+  </div>
+  <p class="band-caption">From left: the Birendra International Convention Centre, where the Constituent Assembly met; the First Amendment Act; the main gate of Singha Durbar, the seat of government and of the Ministry of Law; the Law Commission's edition, page 153. Every text was read from the Ministry's and the Commission's own files.</p>
+</section>
+
+<section class="findings" id="findings" aria-labelledby="findings-title">
+  <div class="deck-stage">
+    <h2 id="findings-title">What the texts show</h2>
+    <div class="deck" data-deck>
+      <article class="finding" id="finding-286" style="--tone:var(--blue-1)">
+        <span class="spine" aria-hidden="true">Article 286(5)</span>
+        <h3>The Law Commission prints a 286(5) no one enacted</h3>
+        <p>Its clause beginning <q lang="ne">मुख्य रुपमा जनसंख्यालाई आधार मानी</q> was not in the 2072 text, and the First Amendment did not put it there. The words the Amendment did put in are not in the Commission's article at all.</p>
+        <div class="finding-foot"><span>Law Commission, Bhadra 2081</span><a href="#reader" data-open="286:lc">Read Article 286 →</a></div>
+      </article>
+      <article class="finding" id="finding-84" style="--tone:var(--blue-2)">
+        <span class="spine" aria-hidden="true">Article 84</span>
+        <h3>The First Amendment misquotes Article 84</h3>
+        <p>Section 3 replaces <q lang="ne">भूगोल र जनसंख्याको आधारमा</q>. Article 84 said <q lang="ne">भूगोल र जनसंख्या आधारमा</q>, without <span lang="ne">को</span>. The words the Act quotes are nowhere in the article.</p>
+        <div class="finding-foot"><span>First Amendment, Falgun 2072</span><a href="#reader" data-open="84:now">Read Article 84 →</a></div>
+      </article>
+      <article class="finding" id="finding-42" style="--tone:var(--blue-3)">
+        <span class="spine" aria-hidden="true">Article 42(1)</span>
+        <h3>Article 42(1) is not the Act's wording</h3>
+        <p>The First Amendment Act says <q lang="ne">राज्यका निकायमा</q>. The Law Commission prints <q lang="ne">राज्यको निकायमा</q>, and spells several of the Act's other words differently.</p>
+        <div class="finding-foot"><span>Law Commission, Bhadra 2081</span><a href="#reader" data-open="42:lc">Read Article 42 →</a></div>
+      </article>
+      <article class="finding" id="finding-spelling" style="--tone:var(--blue-1)">
+        <span class="spine" aria-hidden="true">62 articles</span>
+        <h3>62 articles, respelled</h3>
+        <p>Before क, ख, ग and घ the Commission wrote ङ् where the law has a dot above the line: <span lang="ne">संकटकाल</span> became <span lang="ne">सङ्कटकाल</span>. One went wrong: <span lang="ne">लैंगिक</span> became <span lang="ne">लैंङ्गिक</span>, 11 times, the preamble included.</p>
+        <div class="finding-foot"><span>Law Commission, Bhadra 2081</span><a href="#reader" data-open="0:lc">Read the preamble →</a></div>
+      </article>
+      <article class="finding" id="finding-dates" style="--tone:var(--blue-2)">
+        <span class="spine" aria-hidden="true">Two dates</span>
+        <h3>Two dates for the Second Amendment</h3>
+        <p>The Act gives its publication in the Gazette as <span lang="ne">२०७७।०३।१८</span>. The Law Commission's table of amendments gives <span lang="ne">२०७७।०३।०४</span>. Only the Gazette can settle it.</p>
+        <div class="finding-foot"><span>Second Amendment, 2077</span><a href="#questions">Where the texts come from →</a></div>
+      </article>
+    </div>
+    <p class="deck-foot">Five findings. Each, with the pages it rests on, is in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">FINDINGS.md</a>; the first three are theorems in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>.</p>
+  </div>
+</section>
+
+<section class="reader" id="reader" aria-labelledby="reader-title">
+  <div class="reader-controls">
+    <h2 id="reader-title" data-rise>Read any article</h2>
+    <p data-rise>Every article as promulgated, as amended, and as the Law Commission prints it, from the same texts Lean checks.</p>
+    <form class="controls" data-rise onsubmit="return false">
+      <div class="row">
+        <label for="art">Article</label>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Previous article">←</button>
+          <input id="art" type="number" min="0" max="308" value="286" inputmode="numeric">
+          <button type="button" data-step="1" aria-label="Next article">→</button>
+        </div>
+      </div>
+      <div class="row">
+        <label for="part">Part</label>
+        <select id="part"></select>
+      </div>
+      <fieldset class="row">
+        <legend>Edition</legend>
+        <div class="segments">
+          <label><input type="radio" name="view" value="2072"><span>As promulgated, 2072</span></label>
+          <label><input type="radio" name="view" value="now"><span>As amended</span></label>
+          <label><input type="radio" name="view" value="lc" checked><span>Law Commission, 2081</span></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label for="find">Find words in this edition</label>
+        <input id="find" type="search" lang="ne" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="results" id="results" aria-live="polite"></div>
+    </form>
+  </div>
+  <article class="reading" id="reading" aria-live="polite">
+    <noscript><p>The reader needs JavaScript. The texts it shows are in <a href="https://github.com/pratikkuikel/leanbidhan/tree/main/data">the repository's data folder</a>.</p></noscript>
+    <p class="reading-note" data-loading>Loading the Constitution…</p>
+  </article>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="stair">
+    <div class="step" style="--at:1" data-rise>
+      <h2 id="how-title">First, read every glyph.</h2>
+      <p>Nepali government PDFs label ह, त and व all as ि. The decoder ignores the labels and names each glyph from the Kalimati font's own rules.</p>
+    </div>
+    <div class="step" style="--at:3" data-rise>
+      <p class="line">Then, make text a number.</p>
+      <p>Each article becomes its UTF-8 bytes read as one large number, so cutting words out is arithmetic that Lean can check.</p>
+    </div>
+    <div class="step" style="--at:5" data-rise>
+      <p class="line">Each edit finds its words.</p>
+      <p>An amendment's edit names the words it takes out. If they are not exactly there, the proof does not compile.</p>
+    </div>
+    <div class="step" style="--at:7" data-rise>
+      <p class="line accent">Lean checks all 309.</p>
+      <p>The preamble and 308 articles, one theorem per Part, in about 47 seconds on a laptop.</p>
+    </div>
+  </div>
+</section>
+
+<section class="questions" id="questions" aria-labelledby="questions-title">
+  <h2 id="questions-title" data-rise>Questions and limits</h2>
+  <div class="answers" data-rise>
+    <p><strong>What is Lean?</strong> A programming language and proof checker. A small program at its centre, the kernel, checks every proof. If one step is wrong, the file does not compile.</p>
+    <p><strong>What exactly is proved?</strong> That the 2072 text, with each of the First Amendment's edits made where it says, is the Ministry of Law's current text, letter for letter, in the preamble and all 308 articles. And that each finding's words are, or are not, in the article on that day.</p>
+    <p><strong>What is not proved?</strong> That the texts are what the PDFs say. The decoder and the comparisons it prints do that, and the main findings were checked against images of the printed pages.</p>
+    <p><strong>Why Nepali and not English?</strong> The Nepali text is the law. The Law Commission's English translation is kept in the repository for reading only.</p>
+    <p><strong>Where do the texts come from?</strong> The Ministry of Law, Justice and Parliamentary Affairs: the 2072 text as a Word file and a PDF, both amendment Acts, and two consolidated texts. And the Nepal Law Commission's Unicode edition of Bhadra 2081. Each file's address and sha256 are in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/sources/MANIFEST.json">sources/MANIFEST.json</a>.</p>
+    <p><strong>Why are spaces ignored?</strong> PDFs do not record where words end, so the same words come out spaced differently. Lean compares letters with the spaces taken out, and proves that this takes out spaces and nothing else.</p>
+    <p><strong>Has the Gazette been checked?</strong> Not yet. The Nepal Gazette (<span lang="ne">राजपत्र</span>) is the final word on the text, and three of the findings wait on it.</p>
+    <p><strong>What about the Second Amendment?</strong> It replaced Schedule 3, the national emblem. The schedules are not replayed yet, so it is recorded with no edits.</p>
+    <p><strong>Is this the official text?</strong> No. It is not an official text and not legal advice. The proofs are about words, not about what a court would hold.</p>
+    <p><strong>Can I check it myself?</strong> Yes. Clone the repository, install elan, run <code>lake build</code>, then <code>bash tools/audit.sh</code>, which fails on any unfinished proof or any axiom beyond Lean's standard three.</p>
+    <p><strong>Who made the method?</strong> The Lean kernel is adapted from <a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a> by Kuber Mehta, which does the same for the Constitution of India.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="close">
+  <div class="close-top">
+    <p><a class="wordmark" href="#top">Leanbidhan</a></p>
+    <p>The Constitution of Nepal 2072 and its amendments, checked in Lean 4.</p>
+    <p>Code and proofs under Apache 2.0. The Constitution's text is the Government of Nepal's.</p>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+  <a class="close-line" href="https://github.com/pratikkuikel/leanbidhan"><span>github.com/</span><span>pratikkuikel/</span><span>leanbidhan</span></a>
+  <div class="close-meta">
+    <p><a href="https://github.com/pratikkuikel/leanbidhan#readme">README</a> · <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">Findings</a> · <a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a></p>
+    <p>Photographs: <a href="https://commons.wikimedia.org/w/index.php?curid=17246734">“Nepalese Constituent Assembly Building”</a> by <span lang="th">เทวประภาส มากคล้าย</span>, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/w/index.php?curid=42881588">“Singha Durbar”</a> by Ashim nep, CC BY-SA 4.0; both via Wikimedia Commons, shown in greyscale. Page images from the Ministry of Law and the Law Commission.</p>
+    <p>Nepal, 2026</p>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
