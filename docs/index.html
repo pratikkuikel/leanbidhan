@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <title>Leanbidhan: Nepal's Constitution, checked in Lean</title>
 <meta name="description" content="The Constitution of Nepal 2072 replayed through its amendments in Lean, a proof checker, letter by letter, with the places where official editions differ from the law.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +25,7 @@
     <a href="https://github.com/pratikkuikel/leanbidhan">GitHub</a>
   </nav>
   <button class="menu-word" type="button" aria-expanded="false" aria-controls="links">Menu</button>
-  <a class="button" href="#reader">Open the reader</a>
+  <a class="button" href="#reader"><span class="long">Open the reader</span><span class="short">Reader</span></a>
 </header>
 
 <main id="top">
@@ -226,17 +228,22 @@
 </main>
 
 <footer class="close">
-  <div class="close-top">
-    <p><a class="wordmark" href="#top">Leanbidhan</a></p>
-    <p>The Constitution of Nepal 2072 and its amendments, checked in Lean 4.</p>
-    <p>Code and proofs under Apache 2.0. The Constitution's text is the Government of Nepal's.</p>
-    <a class="to-top" href="#top">Back to top</a>
-  </div>
-  <a class="close-line" href="https://github.com/pratikkuikel/leanbidhan"><span>github.com/</span><span>pratikkuikel/</span><span>leanbidhan</span></a>
-  <div class="close-meta">
-    <p><a href="https://github.com/pratikkuikel/leanbidhan#readme">README</a> · <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">Findings</a> · <a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a></p>
-    <p>Photographs: <a href="https://commons.wikimedia.org/w/index.php?curid=17246734">“Nepalese Constituent Assembly Building”</a> by <span lang="th">เทวประภาส มากคล้าย</span>, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/w/index.php?curid=42881588">“Singha Durbar”</a> by Ashim nep, CC BY-SA 4.0; both via Wikimedia Commons, shown in greyscale. Page images from the Ministry of Law and the Law Commission.</p>
-    <p>Nepal, 2026</p>
+  <a class="close-line" href="https://github.com/pratikkuikel/leanbidhan">Read the source on GitHub <span aria-hidden="true">→</span></a>
+  <div class="close-cols">
+    <div class="close-about">
+      <p class="close-name">Leanbidhan <span lang="ne">लीनबिधान</span></p>
+      <p>The Constitution of Nepal 2072 and its amendments, checked in Lean 4. Code and proofs under Apache 2.0; the Constitution's text is the Government of Nepal's. Not an official text, and not legal advice.</p>
+    </div>
+    <nav class="close-nav" aria-label="More">
+      <a href="https://github.com/pratikkuikel/leanbidhan#readme">README</a>
+      <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">Findings</a>
+      <a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a>
+      <a href="#top">Back to top</a>
+    </nav>
+    <div class="close-credits">
+      <p>Photographs: <a href="https://commons.wikimedia.org/w/index.php?curid=17246734">“Nepalese Constituent Assembly Building”</a> by <span lang="th">เทวประภาส มากคล้าย</span>, CC BY-SA 3.0, and <a href="https://commons.wikimedia.org/w/index.php?curid=42881588">“Singha Durbar”</a> by Ashim nep, CC BY-SA 4.0, both via Wikimedia Commons, shown in greyscale.</p>
+      <p>Page images from the Ministry of Law, Justice and Parliamentary Affairs and the Nepal Law Commission. Nepal, 2026.</p>
+    </div>
   </div>
 </footer>
 

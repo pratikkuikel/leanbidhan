@@ -45,7 +45,7 @@
 
   /* ---------- findings: cards that fold into spines ---------- */
   const section = $(".findings"), deck = $("[data-deck]"), cards = $$(".finding", deck);
-  const wide = matchMedia("(min-width: 900px)");
+  const wide = matchMedia("(min-width: 1200px)");   // a full card and four spines need the room
   const SP = 120;
   let pinned = false;
   const span = () => section.offsetHeight - innerHeight;
