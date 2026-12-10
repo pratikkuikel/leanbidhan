@@ -111,41 +111,81 @@
 </section>
 
 <section class="findings" id="findings" aria-labelledby="findings-title">
-  <div class="deck-stage">
+  <div class="findings-head" data-rise>
     <h2 id="findings-title">What the texts show</h2>
-    <div class="deck" data-deck>
-      <article class="finding" id="finding-286" style="--tone:var(--blue-1)">
-        <span class="spine" aria-hidden="true">Article 286(5)</span>
+    <p>Five places where the official texts do not agree. Each is in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">FINDINGS.md</a> with the pages it rests on; the first four are also theorems in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>, which Lean checks against the texts. <del>Struck</del> words are the law's; <ins>underlined</ins> words are not.</p>
+  </div>
+  <div class="finding-list">
+    <article class="finding" id="finding-286" data-rise>
+      <div class="finding-claim">
         <h3>The Law Commission prints a 286(5) no one enacted</h3>
-        <p>Its clause beginning <q lang="ne">मुख्य रुपमा जनसंख्यालाई आधार मानी</q> was not in the 2072 text, and the First Amendment did not put it there. The words the Amendment did put in are not in the Commission's article at all.</p>
-        <div class="finding-foot"><span>Law Commission, Bhadra 2081</span><a href="#reader" data-open="286:lc">Read Article 286 →</a></div>
-      </article>
-      <article class="finding" id="finding-84" style="--tone:var(--blue-2)">
-        <span class="spine" aria-hidden="true">Article 84</span>
+        <p class="finding-source">Law Commission edition, Bhadra 2081</p>
+      </div>
+      <div class="finding-body">
+        <p>Article 286(5) in the Commission's edition has a clause that was not in the 2072 text, and the First Amendment did not put it there. The words the Amendment did put in are not in the Commission's article at all.</p>
+        <div class="compare">
+          <div class="side"><p class="side-label">Put in by the First Amendment</p><p class="side-text" lang="ne">धारा ८४ को उपधारा (१) को खण्ड (क) को अधीनमा रही …</p></div>
+          <div class="side"><p class="side-label">Printed by the Law Commission</p><p class="side-text" lang="ne">(क) मुख्य रुपमा जनसंख्यालाई आधार मानी …</p></div>
+        </div>
+        <p class="finding-links"><a href="#reader" data-open="286:lc">Compare Article 286 in the reader →</a><span>In Lean: <code>not_in_2072</code>, <code>not_after_first</code>, <code>lc_lacks_enacted_286</code></span></p>
+      </div>
+    </article>
+    <article class="finding" id="finding-84" data-rise>
+      <div class="finding-claim">
         <h3>The First Amendment misquotes Article 84</h3>
-        <p>Section 3 replaces <q lang="ne">भूगोल र जनसंख्याको आधारमा</q>. Article 84 said <q lang="ne">भूगोल र जनसंख्या आधारमा</q>, without <span lang="ne">को</span>. The words the Act quotes are nowhere in the article.</p>
-        <div class="finding-foot"><span>First Amendment, Falgun 2072</span><a href="#reader" data-open="84:now">Read Article 84 →</a></div>
-      </article>
-      <article class="finding" id="finding-42" style="--tone:var(--blue-3)">
-        <span class="spine" aria-hidden="true">Article 42(1)</span>
+        <p class="finding-source">First Amendment Act, Falgun 2072</p>
+      </div>
+      <div class="finding-body">
+        <p>Section 3 of the Act replaces some words in Article 84(1)(क). The words it quotes, with को, are not in the article anywhere. The history takes out the words that were actually there.</p>
+        <div class="compare">
+          <div class="side"><p class="side-label">Quoted by the Act</p><p class="side-text" lang="ne">भूगोल र जनसंख्या<ins>को</ins> आधारमा</p></div>
+          <div class="side"><p class="side-label">What Article 84 said</p><p class="side-text" lang="ne">भूगोल र जनसंख्या आधारमा</p></div>
+        </div>
+        <p class="finding-links"><a href="#reader" data-open="84:now">See the amendment in Article 84 →</a><span>In Lean: <code>first_amendment_misquotes_84</code>, <code>what_84_said</code></span></p>
+      </div>
+    </article>
+    <article class="finding" id="finding-42" data-rise>
+      <div class="finding-claim">
         <h3>Article 42(1) is not the Act's wording</h3>
-        <p>The First Amendment Act says <q lang="ne">राज्यका निकायमा</q>. The Law Commission prints <q lang="ne">राज्यको निकायमा</q>, and spells several of the Act's other words differently.</p>
-        <div class="finding-foot"><span>Law Commission, Bhadra 2081</span><a href="#reader" data-open="42:lc">Read Article 42 →</a></div>
-      </article>
-      <article class="finding" id="finding-spelling" style="--tone:var(--blue-1)">
-        <span class="spine" aria-hidden="true">62 articles</span>
+        <p class="finding-source">Law Commission edition, Bhadra 2081</p>
+      </div>
+      <div class="finding-body">
+        <p>The First Amendment rewrote Article 42(1). The Law Commission's version changes one of its words, and spells several others differently.</p>
+        <div class="compare">
+          <div class="side"><p class="side-label">The Act</p><p class="side-text" lang="ne">राज्य<del>का</del> निकायमा</p></div>
+          <div class="side"><p class="side-label">The Law Commission</p><p class="side-text" lang="ne">राज्य<ins>को</ins> निकायमा</p></div>
+        </div>
+        <p class="finding-links"><a href="#reader" data-open="42:lc">Compare Article 42 in the reader →</a><span>In Lean: <code>act_42_reads</code>, <code>lc_42_reads</code></span></p>
+      </div>
+    </article>
+    <article class="finding" id="finding-spelling" data-rise>
+      <div class="finding-claim">
         <h3>62 articles, respelled</h3>
-        <p>Before क, ख, ग and घ the Commission wrote ङ् where the law has a dot above the line: <span lang="ne">संकटकाल</span> became <span lang="ne">सङ्कटकाल</span>. One went wrong: <span lang="ne">लैंगिक</span> became <span lang="ne">लैंङ्गिक</span>, 11 times, the preamble included.</p>
-        <div class="finding-foot"><span>Law Commission, Bhadra 2081</span><a href="#reader" data-open="0:lc">Read the preamble →</a></div>
-      </article>
-      <article class="finding" id="finding-dates" style="--tone:var(--blue-2)">
-        <span class="spine" aria-hidden="true">Two dates</span>
+        <p class="finding-source">Law Commission edition, Bhadra 2081</p>
+      </div>
+      <div class="finding-body">
+        <p>Before क, ख, ग and घ, the Commission wrote ङ् where the law has a dot above the line, in the preamble and 62 articles. One conversion went wrong, 11 times.</p>
+        <div class="compare">
+          <div class="side"><p class="side-label">The law</p><p class="side-text" lang="ne"><del>संकटकाल</del> · <del>लैंगिक</del></p></div>
+          <div class="side"><p class="side-label">The Law Commission</p><p class="side-text" lang="ne"><ins>सङ्कटकाल</ins> · <ins>लैंङ्गिक</ins></p></div>
+        </div>
+        <p class="finding-links"><a href="#reader" data-open="0:lc">Compare the preamble in the reader →</a><span>In Lean: <code>lc_differs</code>, the list of articles</span></p>
+      </div>
+    </article>
+    <article class="finding" id="finding-dates" data-rise>
+      <div class="finding-claim">
         <h3>Two dates for the Second Amendment</h3>
-        <p>The Act gives its publication in the Gazette as <span lang="ne">२०७७।०३।१८</span>. The Law Commission's table of amendments gives <span lang="ne">२०७७।०३।०४</span>. Only the Gazette can settle it.</p>
-        <div class="finding-foot"><span>Second Amendment, 2077</span><a href="#questions">Where the texts come from →</a></div>
-      </article>
-    </div>
-    <p class="deck-foot">Five findings. Each, with the pages it rests on, is in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">FINDINGS.md</a>; the first three are theorems in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>.</p>
+        <p class="finding-source">Second Amendment, 2077</p>
+      </div>
+      <div class="finding-body">
+        <p>The Act and the Law Commission give different dates for the Amendment's publication in the Gazette. Only the Gazette itself can settle which is right.</p>
+        <div class="compare">
+          <div class="side"><p class="side-label">The Act</p><p class="side-text" lang="ne">२०७७।०३।<del>१८</del></p></div>
+          <div class="side"><p class="side-label">The Law Commission's table</p><p class="side-text" lang="ne">२०७७।०३।<ins>०४</ins></p></div>
+        </div>
+        <p class="finding-links"><a href="#questions">Where the texts come from →</a><span>Not in Lean: it needs the Gazette</span></p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -210,7 +250,7 @@
 
 <section class="questions" id="questions" aria-labelledby="questions-title">
   <h2 id="questions-title" data-rise>Questions and limits</h2>
-  <div class="answers" data-rise>
+  <div class="answers">
     <p><strong>What is Lean?</strong> A programming language and proof checker. A small program at its centre, the kernel, checks every proof. If one step is wrong, the file does not compile.</p>
     <p><strong>What exactly is proved?</strong> That the 2072 text, with each of the First Amendment's edits made where it says, is the Ministry of Law's current text, letter for letter, in the preamble and all 308 articles. And that each finding's words are, or are not, in the article on that day.</p>
     <p><strong>What is not proved?</strong> That the texts are what the PDFs say. The decoder and the comparisons it prints do that, and the main findings were checked against images of the printed pages.</p>

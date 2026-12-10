@@ -121,39 +121,30 @@ code { font: 0.92em/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:
 }
 .band-caption { margin: 24px var(--m) 0; max-width: 72ch; color: var(--muted); font-size: var(--step-small); line-height: 1.5; }
 
-/* ---------- findings: cards that fold into spines ---------- */
+/* ---------- findings: one row each, the two texts side by side ---------- */
 .findings { padding: 0 var(--m) var(--section); }
-.findings h2 { font-size: var(--step-head); margin-bottom: 48px; }
-.deck { display: grid; gap: 12px; }
-.finding {
-  background: var(--tone); color: #fff; padding: 32px; display: flex; flex-direction: column; gap: 16px; min-height: 300px;
-}
-.finding h3 { font-size: var(--step-lead); line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; }
-.finding p { font-size: var(--step-body); line-height: 1.55; max-width: 52ch; }
-.finding q { quotes: "“" "”"; }
-.finding-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: var(--step-body); }
-.spine { display: none; }
-.finding-foot a { font-weight: 500; text-decoration: none; }
-.finding-foot a:hover { text-decoration: underline; }
-.deck-foot { margin-top: 48px; max-width: 70ch; }
-
-/* pinned on wide screens, when script runs and motion is welcome */
-.pinned .findings { height: 220svh; padding-bottom: 0; }
-.pinned .deck-stage { position: sticky; top: 0; height: 100svh; padding-top: 120px; }
-.pinned .deck { display: block; position: relative; height: 380px; overflow: hidden; }
-.pinned .finding {
-  position: absolute; top: 0; left: 0; width: 620px; height: 380px; min-height: 0; overflow: hidden;
-  will-change: transform, width; cursor: default;
-}
-.pinned .finding > :not(.spine) { min-width: 556px; transition: opacity .25s; }
-.pinned .finding.is-folding > :not(.spine) { opacity: 0; visibility: hidden; }
-.pinned .finding .spine {
-  display: block; position: absolute; left: 32px; bottom: 32px; writing-mode: vertical-rl; transform: rotate(180deg);
-  font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.02em; opacity: 0; transition: opacity .25s;
-}
-.pinned .finding.is-spine { cursor: pointer; }
-.pinned .finding.is-spine .spine { opacity: 1; }
-.pinned .finding.is-spine:hover { filter: brightness(1.15); }
+.findings-head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: end; }
+.findings-head h2 { grid-column: 1 / 6; font-size: var(--step-head); }
+.findings-head p { grid-column: 6 / -1; max-width: 62ch; }
+.findings del, .findings ins { text-decoration-thickness: 2px; }
+.findings del { color: var(--muted); text-decoration: line-through 2px var(--accent); }
+.findings ins { text-decoration: underline 3px var(--accent); text-underline-offset: 0.28em; }
+.finding-list { display: grid; gap: clamp(56px, 6vw, 88px); margin-top: clamp(56px, 6vw, 96px); }
+.finding { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); row-gap: 20px; scroll-margin-top: 32px; }
+.finding-claim { grid-column: 1 / 5; }
+.finding h3 { font-size: var(--step-lead); line-height: 1.2; letter-spacing: -0.02em; max-width: 20ch; }
+.finding-source { margin-top: 10px; color: var(--muted); font-size: var(--step-small); }
+.finding-body { grid-column: 6 / -1; }
+.finding-body > p:first-child { max-width: 62ch; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+.side { background: var(--surface); padding: 20px 24px 22px; }
+.side-label { font-size: var(--step-small); color: var(--muted); }
+.side-text { margin-top: 6px; font: 500 var(--step-lead)/1.55 var(--deva); }
+.finding-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
+.finding-links a { font-weight: 500; text-decoration: none; color: var(--ink); }
+.finding-links a:hover { color: var(--accent); }
+.finding-links span { color: var(--muted); font-size: var(--step-small); }
+.finding-links code { color: var(--ink); font-size: 0.95em; }
 
 /* ---------- the reader ---------- */
 .reader {
@@ -311,8 +302,11 @@ code { font: 0.92em/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:
   .panel:nth-child(4) { flex: 0 0 64%; }
   .panel-title { top: 12px; left: 12px; }
 
-  .findings h2 { margin-bottom: 24px; }
-  .finding { padding: 24px; min-height: 0; }
+  .findings-head h2, .findings-head p { grid-column: 1 / -1; }
+  .findings-head p { margin-top: 20px; }
+  .finding-claim, .finding-body { grid-column: 1 / -1; }
+  .compare { grid-template-columns: 1fr; }
+  .side { padding: 16px 18px 18px; }
 
   .reader { display: block; }
   .reader-controls { position: static; }

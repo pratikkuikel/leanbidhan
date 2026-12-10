@@ -1,4 +1,4 @@
-// Leanbidhan: the project page. Hero crossfade, entrances, the findings deck, and the reader.
+// Leanbidhan: the project page. Hero crossfade, entrances, the menu, and the reader.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, el = document) => el.querySelector(s);
@@ -42,55 +42,6 @@
     }), { rootMargin: "0px 0px -8% 0px" });
     risers.forEach(el => io.observe(el));
   } else risers.forEach(el => el.classList.add("in"));
-
-  /* ---------- findings: cards that fold into spines ---------- */
-  const section = $(".findings"), deck = $("[data-deck]"), cards = $$(".finding", deck);
-  const wide = matchMedia("(min-width: 1200px)");   // a full card and four spines need the room
-  const SP = 120;
-  let pinned = false;
-  const span = () => section.offsetHeight - innerHeight;
-  const place = () => {
-    if (!pinned) return;
-    const total = span(), r = section.getBoundingClientRect();
-    const p = Math.min(Math.max(-r.top / total, 0), 1) * (cards.length - 1);
-    const W = deck.clientWidth, CW = Math.min(620, W - (cards.length - 1) * SP);
-    const a = Math.min(Math.floor(p), cards.length - 1), f = p - a;
-    cards.forEach((c, i) => {
-      let x, w = CW;
-      if (i < a) { x = i * SP; w = SP; }
-      else if (i === a) { x = i * SP; w = CW + (SP - CW) * f; }
-      else if (i === a + 1) { const wa = CW + (SP - CW) * f; x = a * SP + wa + (1 - f) * (W - a * SP - CW); }
-      else x = W;
-      c.style.transform = `translateX(${x}px)`;
-      c.style.width = `${w}px`;
-      c.classList.toggle("is-folding", w < CW - 1);
-      c.classList.toggle("is-spine", w < CW * 0.55);
-    });
-  };
-  const goTo = i => {
-    const top = section.getBoundingClientRect().top + scrollY + (i / (cards.length - 1)) * span();
-    scrollTo({ top: top + 2, behavior: reduce ? "auto" : "smooth" });
-  };
-  const setPinned = () => {
-    pinned = wide.matches && !reduce;
-    document.documentElement.classList.toggle("pinned", pinned);
-    cards.forEach(c => { if (!pinned) { c.style.transform = ""; c.style.width = ""; c.classList.remove("is-spine", "is-folding"); } });
-    place();
-  };
-  wide.addEventListener("change", setPinned);
-  addEventListener("scroll", () => requestAnimationFrame(place), { passive: true });
-  addEventListener("resize", place);
-  cards.forEach((c, i) => {
-    c.addEventListener("click", e => { if (pinned && c.classList.contains("is-spine") && !e.target.closest("a")) goTo(i); });
-    c.addEventListener("focusin", () => { if (pinned) goTo(i); });
-  });
-  document.addEventListener("click", e => {
-    const a = e.target.closest('a[href^="#finding-"]');
-    if (!a || !pinned) return;
-    const i = cards.findIndex(c => "#" + c.id === a.getAttribute("href"));
-    if (i >= 0) { e.preventDefault(); goTo(i); }
-  });
-  setPinned();
 
   /* ---------- the reader ---------- */
   const reading = $("#reading"), art = $("#art"), part = $("#part"), find = $("#find"), results = $("#results");
@@ -172,7 +123,7 @@
       const s = Object.assign(el("span"), { lang: "ne" });
       s.append("…" + t.slice(Math.max(0, i - 30), i), el("mark", null, q), t.slice(i + q.length, i + q.length + 30) + "…");
       b.append(s);
-      b.addEventListener("click", () => { state.n = a.n; render(); remember(); if (!wide.matches) reading.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+      b.addEventListener("click", () => { state.n = a.n; render(); remember(); if (!matchMedia("(min-width: 761px)").matches) reading.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
       results.append(b);
     }
   }
