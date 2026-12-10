@@ -21,6 +21,7 @@ WITNESSES = {
 }
 ACTS = {
     "first_amendment": "sources/moljpa/2-first-amendment-2072.pdf",
+    "second_amendment": "sources/moljpa/4-second-amendment-2077.pdf",
 }
 
 
@@ -55,6 +56,8 @@ def main():
     a, b = texts["original"]["articles"], texts["original_pdf"]["articles"]
     bad = [n for n in a if letters(a[n]["text"]) != letters(b[n]["text"])]
     print("original: Word file and PDF differ in articles", bad or "none")
+    a, b = texts["original"]["schedules"], texts["original_pdf"]["schedules"]
+    print("original: Word file and PDF differ in schedules", [k for k in a if letters(a[k]["text"]) != letters(b[k]["text"])] or "none")
 
 
 if __name__ == "__main__":

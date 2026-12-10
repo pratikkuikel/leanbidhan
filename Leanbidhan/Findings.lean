@@ -1,6 +1,7 @@
 import Leanbidhan.Const
 import Leanbidhan.Kernel.Search
 import Leanbidhan.Editions.LawCommission
+import Leanbidhan.Editions.LawCommission.Schedules
 /-!
 # What the texts show
 
@@ -63,14 +64,47 @@ theorem act_42_reads : a42.speaks firstAmendment (law!"राज्यको न
 /-! ## How far the Law Commission's edition is from the law
 
 Comparing letters only (spaces aside), the Law Commission's text differs from the law in the preamble
-and in 62 of the 308 articles: `Bidhan.lc_differs` in `Editions/LawCommission.lean`, checked one Part at a
+and in 61 of the 308 articles: `Bidhan.lc_differs` in `Editions/LawCommission.lean`, checked one Part at a
 time. Most of it is respelling (संकटकाल → सङ्कटकाल, अपांगता → अपाङ्गता); see FINDINGS.md for the list. -/
 
-theorem lc_differs_count : lcDiffers.length = 63 := by rw [lc_differs]; rfl
+theorem lc_differs_count : lcDiffers.length = 62 := by rw [lc_differs]; rfl
 
 /-- The preamble: the law says "लैंगिक"; the Law Commission prints "लैंङ्गिक". -/
 theorem preamble_law : preamble.speaks commencement (law!"लैंगिक") = true := by decide +kernel
 theorem preamble_lc : lc0.contains (law!"लैंङ्गिक") = true := by decide +kernel
+
+/-! ## The Second Amendment (4 Asar 2077)
+
+Section 2 of the Act replaces Schedule 3, the national emblem, with "the Schedule 3 attached", which
+the Act prints after its sections. -/
+
+/-- Schedule 3 is changed once, by the Second Amendment. -/
+theorem s3_changed_once : s3.edits.map (·.day) = [secondAmendment] := rfl
+
+/-- **The Second Amendment changed the picture, not the words.** The Schedule 3 it puts in has the letters
+of the Schedule 3 of 2072, spaces aside, and the Act's hyphen read as the Constitution's dash. What the
+Act replaced is the emblem drawn there, with its map of Nepal: a picture, which Lean does not see. -/
+theorem second_amendment_same_words : sameLetters (s3.on 20770303) (s3.on secondAmendment) = true := by
+  decide +kernel
+
+/-! ## The schedules in the Law Commission's edition
+
+All nine differ from the law (`lcSchedules_differs`): mostly respelling and a full stop after each item
+number, but also these two. -/
+
+/-- The national anthem, Schedule 2, begins "सयौं थुँगा फूलका" in the law… -/
+cite anthem : s2 at commencement says "सयौं थुँगा फूलका हामी एउटै माला"
+
+/-- …and "सयौ थुँगा फूलका", without the dot, in the Law Commission's edition, which has no "सयौं" at all. -/
+theorem anthem_lc : lcS2.contains (law!"सयौ थुँगा फूलका") = true := by decide +kernel
+theorem anthem_lc_lacks : lcS2.contains (law!"सयौं") = false := by decide +kernel
+
+/-- Schedule 6, the provinces' powers, item 1 in the law: "प्रदेश प्रहरी प्रशासन"… -/
+cite province_police : s6 at commencement says "१ प्रदेश प्रहरी प्रशासन र शान्ति सुरक्षा"
+
+/-- …and in the Law Commission's edition "प्रदेशको प्रहरी प्रशासन", words the law does not have. -/
+theorem province_police_lc : lcS6.contains (law!"प्रदेशको प्रहरी प्रशासन") = true := by decide +kernel
+theorem province_police_law : s6.speaks commencement (law!"प्रदेशको प्रहरी प्रशासन") = false := by decide +kernel
 
 end Findings
 end Bidhan

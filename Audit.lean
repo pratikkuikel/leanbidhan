@@ -10,6 +10,7 @@ open Bidhan
 #print axioms part08_ok
 #print axioms part32_ok
 #print axioms constitution_ok
+#print axioms schedules_ok
 #print axioms Findings.first_amendment_misquotes_84
 #print axioms Findings.what_84_said
 #print axioms Findings.not_in_2072
@@ -17,3 +18,7 @@ open Bidhan
 #print axioms Findings.lc_lacks_enacted_286
 #print axioms lc_differs
 #print axioms Findings.lc_differs_count
+#print axioms lcSchedules_differs
+#print axioms Findings.second_amendment_same_words
+#print axioms Findings.anthem_lc_lacks
+#print axioms Findings.province_police_law

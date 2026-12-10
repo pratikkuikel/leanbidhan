@@ -8,8 +8,9 @@ are found in the text as it stood that day, and must be found exactly once in th
 Writes data/amendments.json with, for every edit, the byte position, the old words and the new words;
 tools/gen_lean.py turns these into Lean, where the kernel checks each one again.
 
-The Second Amendment (2077) replaces Schedule 3, the national emblem. The schedules are not replayed
-yet, so it is recorded here but has no edits.
+The Second Amendment (2077) replaces Schedule 3, the national emblem, with the schedule printed in the Act.
+Its words are the words of 2072 (the dash typed as -, which `normalize` reads as –): what it changes is
+the picture of the emblem, which is not text.
 """
 import os, re, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -19,8 +20,7 @@ from constitution import clean, letters
 FIRST = {"act": "नेपालको संविधान (पहिलो संशोधन), २०७२", "n": 1, "day": 20721116,
          "source": "sources/moljpa/2-first-amendment-2072.pdf"}
 SECOND = {"act": "नेपालको संविधान (दोस्रो संशोधन), २०७७", "n": 2, "day": 20770304,
-          "source": "sources/moljpa/5-consolidated-after-second.doc",
-          "note": "Replaces Schedule 3 (national emblem). Schedules are not replayed yet."}
+          "source": "sources/moljpa/4-second-amendment-2077.pdf"}
 
 
 def quotes(path):
@@ -100,18 +100,35 @@ def edits_first(articles):
     return out, text
 
 
+def edits_second(schedules):
+    """२. धारा ९ को उपधारा (२) सँग सम्बन्धित अनुसूची–३ को सट्टा यसैसाथ संलग्न भए बमोजिमको अनुसूची–३ राखिएको छ"""
+    q = quotes(os.path.join(ROOT, "extract", "second_amendment.txt"))
+    assert q[0] == SECOND["act"], q[0]
+    new = q[1]                                   # the schedule the Act prints after its sections
+    assert new.startswith("अनुसूची–३ (धारा ९ को उपधारा (२) सँग सम्बन्धित)"), new[:60]
+    old = schedules[3]["text"]
+    e = {"schedule": 3, "sec": "२", "what": "अनुसूची–३ को सट्टा", "pos": 0, "old": old, "new": new}
+    return [e], {3: new}
+
+
 def main():
-    original = json.load(open(os.path.join(ROOT, "data", "original.json")))["articles"]
-    original = {int(k): v for k, v in original.items()}
+    d = json.load(open(os.path.join(ROOT, "data", "original.json")))
+    original = {int(k): v for k, v in d["articles"].items()}
+    sched = {int(k): v for k, v in d["schedules"].items()}
     edits, after = edits_first(original)
-    data = [dict(FIRST, edits=edits), dict(SECOND, edits=[])]
+    edits2, after_s = edits_second(sched)
+    data = [dict(FIRST, edits=edits), dict(SECOND, edits=edits2)]
     json.dump(data, open(os.path.join(ROOT, "data", "amendments.json"), "w"), ensure_ascii=False, indent=1)
-    print(len(edits), "edits from the First Amendment")
+    print(len(edits), "edits from the First Amendment,", len(edits2), "from the Second")
+    print("  the Second Amendment's Schedule 3 has the letters of 2072's:", letters(edits2[0]["new"]) == letters(edits2[0]["old"]))
     # what Lean will check, checked here first: the history reaches both texts of the Ministry, letter for letter
     for w in ("after_first", "today", "lawcommission"):
         d = {int(k): v for k, v in json.load(open(os.path.join(ROOT, "data", f"{w}.json")))["articles"].items()}
         bad = [n for n in d if letters(after.get(n, original[n]["text"])) != letters(d[n]["text"])]
         print(f"  2072 + edits vs {w}: {308 - len(bad)} of 308 articles agree; differ: {bad[:20]}{' …' if len(bad) > 20 else ''}")
+        s = {int(k): v for k, v in json.load(open(os.path.join(ROOT, "data", f"{w}.json")))["schedules"].items()}
+        bad = [k for k in s if letters(after_s.get(k, sched[k]["text"])) != letters(s[k]["text"])]
+        print(f"  {' ' * len('2072 + edits vs ' + w)}  {9 - len(bad)} of 9 schedules agree; differ: {bad}")
 
 
 if __name__ == "__main__":

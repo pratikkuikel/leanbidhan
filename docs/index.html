@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Mukta:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=a63852ed5f">
+<link rel="stylesheet" href="site.css?v=a8ea921f65">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -61,6 +61,7 @@
       <li>The preamble</li>
       <li>308 articles</li>
       <li>35 Parts</li>
+      <li>9 schedules</li>
       <li>Every letter, spaces aside</li>
     </ul>
     <ul>
@@ -70,7 +71,8 @@
       <li>Article 84(1)(<span lang="ne">क</span>)</li>
       <li>Article 286(5)</li>
       <li>Article 286(6)</li>
-      <li>Second Amendment, 2077: Schedule 3, not yet</li>
+      <li>Second Amendment, 2077</li>
+      <li>Schedule 3</li>
     </ul>
     <ul>
       <li class="kind">The editions</li>
@@ -82,10 +84,10 @@
     </ul>
     <ul>
       <li class="kind">The proofs</li>
-      <li>109 theorems and citations</li>
+      <li>121 theorems and citations</li>
       <li>No unfinished proof</li>
       <li>Lean's three standard axioms</li>
-      <li>Built in 47 seconds</li>
+      <li>Built in 45 seconds</li>
     </ul>
   </div>
 </section>
@@ -113,7 +115,7 @@
 <section class="findings" id="findings" aria-labelledby="findings-title">
   <div class="findings-head" data-rise>
     <h2 id="findings-title">What the texts show</h2>
-    <p>Five places where the official texts do not agree. Each is in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">FINDINGS.md</a> with the pages it rests on; the first four are also theorems in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>, which Lean checks against the texts. <del>Struck</del> words are the law's; <ins>underlined</ins> words are not.</p>
+    <p>Six places where the official texts do not agree, and what the Second Amendment changed. Each is in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">FINDINGS.md</a> with the pages it rests on; all but the last are also theorems in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>, which Lean checks against the texts. <del>Struck</del> words are the law's; <ins>underlined</ins> words are not.</p>
   </div>
   <div class="finding-list">
     <article class="finding" id="finding-286" data-rise>
@@ -158,18 +160,46 @@
         <p class="finding-links"><a href="#reader" data-open="42:lc">Compare Article 42 in the reader →</a><span>In Lean: <code>act_42_reads</code>, <code>lc_42_reads</code></span></p>
       </div>
     </article>
+    <article class="finding" id="finding-anthem" data-rise>
+      <div class="finding-claim">
+        <h3>The anthem loses a dot</h3>
+        <p class="finding-source">Law Commission edition, Bhadra 2081, Schedule 2</p>
+      </div>
+      <div class="finding-body">
+        <p>The national anthem in Schedule 2 opens with सयौं. The Commission prints सयौ, without the dot, and has no सयौं anywhere. In Schedule 6 it gives the provinces' first power as प्रदेशको प्रहरी प्रशासन, where the law says प्रदेश प्रहरी प्रशासन.</p>
+        <div class="compare">
+          <div class="side"><p class="side-label">The law</p><p class="side-text" lang="ne"><del>सयौं</del> थुँगा फूलका</p></div>
+          <div class="side"><p class="side-label">The Law Commission</p><p class="side-text" lang="ne"><ins>सयौ</ins> थुँगा फूलका</p></div>
+        </div>
+        <p class="finding-links"><a href="#reader" data-open="s2:lc">Compare the anthem in the reader →</a><span>In Lean: <code>anthem</code>, <code>anthem_lc_lacks</code>, <code>province_police_lc</code></span></p>
+      </div>
+    </article>
     <article class="finding" id="finding-spelling" data-rise>
       <div class="finding-claim">
-        <h3>62 articles, respelled</h3>
+        <h3>The Constitution, respelled</h3>
         <p class="finding-source">Law Commission edition, Bhadra 2081</p>
       </div>
       <div class="finding-body">
-        <p>Before क, ख, ग and घ, the Commission wrote ङ् where the law has a dot above the line, in the preamble and 62 articles. One conversion went wrong, 11 times.</p>
+        <p>Before क, ख, ग and घ, the Commission writes ङ् where the law has a dot above the line. One conversion went wrong, 11 times. Counting every difference, its letters are not the law's in the preamble, 61 articles and all nine schedules.</p>
         <div class="compare">
           <div class="side"><p class="side-label">The law</p><p class="side-text" lang="ne"><del>संकटकाल</del> · <del>लैंगिक</del></p></div>
           <div class="side"><p class="side-label">The Law Commission</p><p class="side-text" lang="ne"><ins>सङ्कटकाल</ins> · <ins>लैंङ्गिक</ins></p></div>
         </div>
         <p class="finding-links"><a href="#reader" data-open="0:lc">Compare the preamble in the reader →</a><span>In Lean: <code>lc_differs</code>, the list of articles</span></p>
+      </div>
+    </article>
+    <article class="finding" id="finding-emblem" data-rise>
+      <div class="finding-claim">
+        <h3>The Second Amendment changed a picture, not words</h3>
+        <p class="finding-source">Second Amendment Act, 2077, section 2</p>
+      </div>
+      <div class="finding-body">
+        <p>The Act replaces Schedule 3, the national emblem. The schedule it puts in has the same words as the one of 2072. What is new is the emblem drawn in it, with the map of Nepal adopted in 2077, which takes in Limpiyadhura, Lipulekh and Kalapani.</p>
+        <div class="compare emblems">
+          <figure class="side"><img src="assets/emblem-2072.png" width="229" height="195" loading="lazy" alt="The national emblem of Nepal as promulgated in 2072"><figcaption class="side-label">As promulgated, 2072</figcaption></figure>
+          <figure class="side"><img src="assets/emblem-2077.png" width="331" height="287" loading="lazy" alt="The national emblem of Nepal as the Second Amendment printed it in 2077"><figcaption class="side-label">The Second Amendment, 2077</figcaption></figure>
+        </div>
+        <p class="finding-links"><a href="#reader" data-open="s3:now">Read Schedule 3 in the reader →</a><span>In Lean: <code>second_amendment_same_words</code></span></p>
       </div>
     </article>
     <article class="finding" id="finding-dates" data-rise>
@@ -192,7 +222,7 @@
 <section class="reader" id="reader" aria-labelledby="reader-title">
   <div class="reader-controls">
     <h2 id="reader-title" data-rise>Read any article</h2>
-    <p data-rise>Every article as promulgated, as amended, and as the Law Commission prints it, from the same texts Lean checks.</p>
+    <p data-rise>Every article and schedule as promulgated, as amended, and as the Law Commission prints it, from the same texts Lean checks.</p>
     <form class="controls" data-rise onsubmit="return false">
       <div class="row">
         <label for="art">Article</label>
@@ -203,7 +233,7 @@
         </div>
       </div>
       <div class="row">
-        <label for="part">Part</label>
+        <label for="part">Part or schedule</label>
         <select id="part"></select>
       </div>
       <fieldset class="row">
@@ -242,8 +272,8 @@
       <p>An amendment's edit names the words it takes out. If they are not exactly there, the proof does not compile.</p>
     </div>
     <div class="step" style="--at:7" data-rise>
-      <p class="line accent">Lean checks all 309.</p>
-      <p>The preamble and 308 articles, one theorem per Part, in about 47 seconds on a laptop.</p>
+      <p class="line accent">Lean checks all 318.</p>
+      <p>The preamble, 308 articles and nine schedules, one theorem per Part and one for the schedules, in about 45 seconds on a laptop.</p>
     </div>
   </div>
 </section>
@@ -252,13 +282,13 @@
   <h2 id="questions-title" data-rise>Questions and limits</h2>
   <div class="answers">
     <p><strong>What is Lean?</strong> A programming language and proof checker. A small program at its centre, the kernel, checks every proof. If one step is wrong, the file does not compile.</p>
-    <p><strong>What exactly is proved?</strong> That the 2072 text, with each of the First Amendment's edits made where it says, is the Ministry of Law's current text, letter for letter, in the preamble and all 308 articles. And that each finding's words are, or are not, in the article on that day.</p>
+    <p><strong>What exactly is proved?</strong> That the 2072 text, with each of the amendments' edits made where it says, is the Ministry of Law's current text, letter for letter, in the preamble, all 308 articles and the nine schedules. And that each finding's words are, or are not, in the article on that day.</p>
     <p><strong>What is not proved?</strong> That the texts are what the PDFs say. The decoder and the comparisons it prints do that, and the main findings were checked against images of the printed pages.</p>
     <p><strong>Why Nepali and not English?</strong> The Nepali text is the law. The Law Commission's English translation is kept in the repository for reading only.</p>
     <p><strong>Where do the texts come from?</strong> The Ministry of Law, Justice and Parliamentary Affairs: the 2072 text as a Word file and a PDF, both amendment Acts, and two consolidated texts. And the Nepal Law Commission's Unicode edition of Bhadra 2081. Each file's address and sha256 are in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/sources/MANIFEST.json">sources/MANIFEST.json</a>.</p>
-    <p><strong>Why are spaces ignored?</strong> PDFs do not record where words end, so the same words come out spaced differently. Lean compares letters with the spaces taken out, and proves that this takes out spaces and nothing else.</p>
+    <p><strong>Why are spaces ignored?</strong> PDFs do not record where words end, so the same words come out spaced differently. Lean compares letters with the spaces taken out, and proves that this takes out spaces and nothing else. A dash typed as - is read as the Constitution's –.</p>
     <p><strong>Has the Gazette been checked?</strong> Not yet. The Nepal Gazette (<span lang="ne">राजपत्र</span>) is the final word on the text, and three of the findings wait on it.</p>
-    <p><strong>What about the Second Amendment?</strong> It replaced Schedule 3, the national emblem. The schedules are not replayed yet, so it is recorded with no edits.</p>
+    <p><strong>What about the Second Amendment?</strong> It replaced Schedule 3, the national emblem. Lean replays it like the First: the schedule it puts in has the words of 2072, so what changed is the picture, which Lean cannot read. Both pictures are in the reader, in Schedule 3.</p>
     <p><strong>Is this the official text?</strong> No. It is not an official text and not legal advice. The proofs are about words, not about what a court would hold.</p>
     <p><strong>Can I check it myself?</strong> Yes. Clone the repository, install elan, run <code>lake build</code>, then <code>bash tools/audit.sh</code>, which fails on any unfinished proof or any axiom beyond Lean's standard three.</p>
     <p><strong>Who made the method?</strong> The Lean kernel is adapted from <a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a> by Kuber Mehta, which does the same for the Constitution of India.</p>
@@ -287,6 +317,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=8764851c8f" defer></script>
+<script src="site.js?v=4ee46102cb" defer></script>
 </body>
 </html>

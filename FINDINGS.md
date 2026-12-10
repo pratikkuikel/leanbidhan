@@ -10,13 +10,15 @@ All in `sources/`, with address and sha256 in `sources/MANIFEST.json`.
 |---|---|
 | Constitution as promulgated, 2072/06/03 | Ministry of Law Word file (clean Unicode) and PDF |
 | First Amendment, 2072 | Ministry of Law PDF |
-| Second Amendment, 2077 | Ministry of Law Word file and PDF (Preeti) |
+| Second Amendment, 2077 | Ministry of Law Word file and PDF (Kalimati, with one Preeti character: the closing quotation mark) |
 | Text after the First Amendment, 2073 | Ministry of Law PDF |
 | Today's text | Ministry of Law PDF; Law Commission PDF (Unicode edition, Bhadra 2081) |
 
-The two copies of the original agree on all 308 articles, apart from the dotted circles in finding 5.
+The two copies of the original agree on all 308 articles, apart from the dotted circles in finding 5, and on all nine schedules. (The Word file sets the schedules' item numbers in a table cell of their own; read cell by cell, a lone number looked like a page number and was dropped, so each table row is now read as one line, as the PDF prints it.)
 
-**The Ministry of Law's texts are consistent.** The 2072 text with the First Amendment's four edits gives the Ministry's 2073 consolidated text and its current text, letter for letter, in all 308 articles and the preamble. In Lean: `constitution_ok`.
+**The Ministry of Law's texts are consistent.** The 2072 text with the First Amendment's four edits gives the Ministry's 2073 consolidated text and its current text, letter for letter, in all 308 articles and the preamble; with the Second Amendment's one edit, in all nine schedules too. In Lean: `constitution_ok` and `schedules_ok`.
+
+Letters are compared with spaces taken out, and with a hyphen (-) read as the dash (–) the Ministry's texts use everywhere: the Second Amendment Act and the Law Commission sometimes type the dash as a hyphen.
 
 ## 1. The Law Commission prints an Article 286(5) that no one enacted. Seen on page; in Lean.
 
@@ -40,9 +42,9 @@ The Act says "जनजाती, मधेशी, थारु … रुपल
 
 There are 91 changes in 49 articles, none of them made by any amendment. ं before क/ख/ग/घ becomes ङ्: संकटकाल → सङ्कटकाल, अपांगता → अपाङ्गता, लिंग → लिङ्ग, मूल्यांकन → मूल्याङ्कन. It is the same word in a different spelling, but it is not the enacted text.
 
-One conversion went wrong: **लैंगिक → "लैंङ्गिक"**, 11 times, including in the preamble and Article 42. The correct form would be लैङ्गिक.
+One conversion went wrong: **लैंगिक → "लैंङ्गिक"**, 11 times: in the preamble and Articles 12 (twice), 18 (three times), 19, 38, 50, 252 and 253. The correct form would be लैङ्गिक. Article 42(1) has "लैंङ्गिक" too, but there it is the First Amendment's own spelling: the Act prints it (seen on page), and the Law Commission copies it.
 
-Counting findings 1 to 4 together, the Law Commission's letters differ from the law in the preamble and 62 articles: 8, 9, 12, 14, 17, 18, 19, 26, 28, 30, 31, 38, 39, 42, 43, 50, 51, 54, 56, 62, 67, 70, 76, 84, 85, 86, 104, 113, 123, 130, 140, 141, 149, 164, 176, 177, 211, 238, 240, 241, 242, 243, 245, 246, 248, 250, 251, 252, 253, 255, 256, 258, 259, 267, 268, 273, 275, 283, 286, 293, 296, 297. In Lean: `lc_differs`, checked one Part at a time.
+Counting findings 1 to 4 together, the Law Commission's letters differ from the law in the preamble and 61 articles: 8, 9, 12, 14, 17, 18, 19, 26, 28, 30, 31, 38, 39, 42, 43, 50, 51, 54, 56, 62, 67, 70, 76, 84, 85, 86, 104, 113, 123, 130, 140, 141, 149, 164, 176, 177, 211, 238, 240, 241, 242, 243, 245, 246, 248, 250, 251, 252, 253, 255, 256, 258, 259, 267, 268, 273, 275, 283, 286, 293, 297. In Lean: `lc_differs`, checked one Part at a time. Article 296 used to be on this list, but its only difference is "व्यवस्थापिका-संसद" typed with a hyphen, which is now read as the dash.
 
 ## 4. Other differences between the two current texts, still to read one by one
 
@@ -67,8 +69,32 @@ In Lean: `Findings.first_amendment_misquotes_84` (the Act's words are nowhere in
 
 The Second Amendment's own text says "राजपत्रमा प्रकाशित मिति २०७७।०३।१८". The Law Commission's table gives "प्रमाणीकरण र प्रकाशन मिति २०७७।०३।०४".
 
+## 8. The Second Amendment changed a picture, not words. In Lean.
+
+Section 2 of the Second Amendment Act replaces Schedule 3, the national emblem, with "the Schedule 3 attached", which the Act prints after its sections. Its words are the words of the 2072 Schedule 3: heading, the article it belongs to (धारा ९ को उपधारा (२)), title and note. Only the Act types the heading as "अनुसूची-३", with a hyphen. What the Act replaces is the emblem drawn in the schedule, with the map of Nepal adopted in 2077, which takes in Limpiyadhura, Lipulekh and Kalapani. Lean reads text, not pictures, so the change itself is outside what it checks.
+
+The Act also closes its quotation with a Preeti character (‘), which that font draws as ”. `tools/decode.py` reads it as ”.
+
+In Lean: the edit is a splice replacing the whole of Schedule 3, checked by `schedules_ok`; `Findings.second_amendment_same_words` proves the schedule's letters are the same the day before and on the day of the Amendment.
+
+The emblems on the project's page are the pictures in the Ministry's PDFs: the 2072 text (page 206) and the Act (page 2). The Ministry's current text has the same picture as the Act, pixel for pixel.
+
+## 9. The Law Commission's schedules all differ from the law. Seen on page; in Lean, in part.
+
+Comparing letters, all nine of the Law Commission's schedules differ from the law (`lcSchedules_differs`). Two changes are in the words:
+
+- **The national anthem loses a dot.** Schedule 2 opens "सयौं थुँगा फूलका" in the law. The Law Commission prints "सयौ थुँगा फूलका" (PDF page 172), and "सयौं" is nowhere in its Schedule 2. In Lean: `Findings.anthem`, `Findings.anthem_lc` and `Findings.anthem_lc_lacks`.
+- **Schedule 6, item 1, the provinces' first power**, is "प्रदेश प्रहरी प्रशासन र शान्ति सुरक्षा" in the law. The Law Commission prints "प्रदेशको प्रहरी प्रशासन र शान्ति सुरक्षा" (PDF page 179). In Lean: `Findings.province_police`, `Findings.province_police_lc` and `Findings.province_police_law`.
+
+The rest is spelling and layout:
+
+- respelling as in finding 3: रंगको → रङ्गको (Schedules 1 and 3), ओखलढुंगा → ओखलढुङ्गा (Schedule 4), तथ्यांक → तथ्याङ्क (Schedules 5, 6, 8 and 9), अपांगता → अपाङ्गता (Schedule 8);
+- in the lists of powers (Schedules 5 to 9), a full stop after every item number, and "विषयहरू" spelled "विषयहरु" in four of them;
+- typos: "व्यासाद्र्धले" for व्यासार्द्धले (finding 5), "टे«डमार्क" for ट्रेडमार्क (Schedule 5) and "रजिष्टे्रशन" for रजिष्ट्रेशन (Schedule 8);
+- Schedule 6, item 20: the comma after "यातायात" is dropped;
+- Schedule 4 sets Provinces 5, 6 and 7 side by side where the law sets two in a row, so the heading "प्रदेश नं. ७" comes earlier in reading order. Same words, different order.
+
 ## Still to do
 
 - Get the Nepal Gazette (राजपत्र) originals, to settle findings 1, 2, 6 and 7.
-- Compare the schedules, which are tables, and replay the Second Amendment (Schedule 3).
 - Read the differences in finding 4 one by one.

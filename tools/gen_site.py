@@ -3,19 +3,21 @@ addresses for its script, styles and data with their hashes (`--stamp` does only
 
     .venv/bin/python tools/gen_site.py
 
-For each article, three readings, each a list of [mark, text] pieces:
+For each article and each of the nine schedules, three readings, each a list of [mark, text] pieces:
   "2072": the text as promulgated (Ministry of Law's Word file), all "=".
   "now":  the 2072 text with the amendments' edits made, the same edits Lean replays:
           "-" words an amendment took out, "+" words it put in.
   "lc":   the Law Commission's edition (Bhadra 2081) against the law: "-" the law's words it does not print,
           "+" words it prints that the law does not have. Where two runs differ only in spacing they count as
           the same, as they do in Lean, and the Law Commission's spacing is shown.
-A "\n" starts a subsection or clause, so the reader can set each on its own line.
+A "\n" starts a subsection or clause, or a schedule's heading, title or item, so the reader can set each on
+its own line. An edit whose new words have the old letters (the Second Amendment's Schedule 3) is shown as
+the new text, unmarked: what it changed is not in the words.
 """
 import os, re, sys, json, difflib
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from constitution import letters
+from constitution import letters, SCHEDULES
 
 N = "०१२३४५६७८९"
 dev = lambda n: "".join(N[int(c)] for c in str(n))
@@ -39,10 +41,37 @@ def breaks(shown: str):
     return out
 
 
-def lay_out(pieces):
+def schedule_breaks(shown: str):
+    """A schedule: its heading, the articles it belongs to, its title and body each on a line; in the lists
+    of powers (5 to 9) each numbered item and each (क) clause; in Schedule 4 each province and district list."""
+    out = []
+    m = re.match(r"अनुसूची–[०-९]+ ", shown)
+    if not m: return breaks(shown)
+    out.append(m.end())
+    k = shown.find("सम्बन्धित)") + len("सम्बन्धित)") + 1
+    out.append(k)
+    title = next(t for t in SCHEDULES if shown[k:].startswith(t))
+    out.append(k + len(title) + 1)
+    body = k + len(title) + 1
+    h = re.search(r"क्र\.सं\.? विषयहरू?ु?", shown[body:])
+    if h:                                          # a list: items numbered 1, 2, 3 … in order
+        want, at = 1, body + h.end()
+        for t in re.finditer(r"(?<= )([०-९]+)\.?(?= )", shown[at:]):
+            if t.group(1) == dev(want):
+                out.append(at + t.start()); want += 1
+        out += [at + m.start() for m in re.finditer(r"(?<= )\([क-ह]\)", shown[at:])]
+    elif "प्रदेश नं." in shown:                     # Schedule 4: provinces, then their districts from १.
+        out += [m.start() for m in re.finditer(r"प्रदेश नं\.|(?<= )१\.", shown[body:])]
+        out = out[:3] + [body + i for i in out[3:]]
+    else:
+        out += [i for i in breaks(shown) if i > body]
+    return sorted(set(out))
+
+
+def lay_out(pieces, where=breaks):
     """Put "\n" before each opening; positions count only the pieces a reader sees as the text ("=" and "+")."""
     shown = "".join(t for k, t in pieces if k != "-")
-    cut = set(breaks(shown))
+    cut = set(where(shown))
     out, at = [], 0
     for k, t in pieces:
         if k == "-":
@@ -53,6 +82,10 @@ def lay_out(pieces):
                 s = s.rstrip(" ") + "\n"
             s += ch
         at += len(t); out.append([k, s])
+    # words struck just before a line that starts with the words put in their place go on that line too
+    for i in range(len(out) - 1):
+        if out[i][0] == "-" and out[i + 1][0] == "+" and out[i + 1][1].startswith("\n"):
+            out[i][1], out[i + 1][1] = "\n" + out[i][1], out[i + 1][1][1:]
     return [p for p in out if p[1]]
 
 
@@ -72,7 +105,7 @@ def amended(text, edits):
     for e in edits:
         flat = "".join(t for k, t in pieces if k != "-")
         b = flat.encode(); i = len(b[:e["pos"]].decode())
-        assert flat[i:i + len(e["old"])] == e["old"], (e["article"], e["sec"])
+        assert flat[i:i + len(e["old"])] == e["old"], (e.get("article"), e.get("schedule"), e["sec"])
         # find piece holding position i of the shown text and split it
         out, at, done = [], 0, False
         for k, t in pieces:
@@ -83,7 +116,8 @@ def amended(text, edits):
             j = i - at
             rest = t[j:]
             assert rest.startswith(e["old"]), "an edit crosses an earlier edit"
-            out += [[k, t[:j]], ["-", e["old"]], ["+", e["new"]], [k, rest[len(e["old"]):]]]
+            put = [["=", e["new"]]] if letters(e["old"]) == letters(e["new"]) else [["-", e["old"]], ["+", e["new"]]]
+            out += [[k, t[:j]]] + put + [[k, rest[len(e["old"]):]]]
             at += len(t); done = True
         assert done
         pieces = [p for p in out if p[1]]
@@ -108,10 +142,11 @@ def against(law, ed):
 def main():
     original, today, lc = load("original"), load("today"), load("lawcommission")
     acts = json.load(open(os.path.join(ROOT, "data", "amendments.json")))
-    edits = {}
+    edits = {}                       # article number, or "s3" for Schedule 3
     for act in acts:
         for e in act["edits"]:
-            edits.setdefault(e["article"], []).append(dict(e, act=act["n"], day=act["day"]))
+            key = e["article"] if "article" in e else f"s{e['schedule']}"
+            edits.setdefault(key, []).append(dict(e, act=act["n"], day=act["day"]))
     parts, arts = {}, []
     for n in sorted(original):
         a = original[n]
@@ -126,11 +161,29 @@ def main():
             "lcDiffers": any(k != "=" for k, _ in ed),
             "2072": lay_out([["=", a["text"]]]), "now": lay_out(now), "lc": lay_out(ed),
         })
-    out = {"parts": [{"n": p, "title": t} for p, t in sorted(parts.items())], "articles": arts,
+    sched = {}
+    for name in ("original", "today", "lawcommission"):
+        sched[name] = {int(k): v for k, v in json.load(open(os.path.join(ROOT, "data", f"{name}.json")))["schedules"].items()}
+    scheds = []
+    for k in range(1, 10):
+        a, es = sched["original"][k], edits.get(f"s{k}", [])
+        now = amended(a["text"], es)
+        law = "".join(t for m, t in now if m != "-")
+        assert letters(law) == letters(sched["today"][k]["text"]), f"s{k}"
+        ed = against(law, sched["lawcommission"][k]["text"])
+        scheds.append({
+            "s": k, "title": a["title"],
+            "edits": [{"act": e["act"], "sec": e["sec"], "same": letters(e["old"]) == letters(e["new"])} for e in es],
+            "lcDiffers": any(m != "=" for m, _ in ed),
+            "2072": lay_out([["=", a["text"]]], schedule_breaks), "now": lay_out(now, schedule_breaks),
+            "lc": lay_out(ed, schedule_breaks),
+        })
+    out = {"parts": [{"n": p, "title": t} for p, t in sorted(parts.items())], "articles": arts, "schedules": scheds,
            "acts": [{"n": a["n"], "act": a["act"], "day": a["day"]} for a in acts]}
     dst = os.path.join(ROOT, "docs", "data"); os.makedirs(dst, exist_ok=True)
     json.dump(out, open(os.path.join(dst, "articles.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-    print(f"{len(arts)} articles, {sum(a['lcDiffers'] for a in arts)} differ in the Law Commission's edition, "
+    print(f"{len(arts)} articles and {len(scheds)} schedules; in the Law Commission's edition "
+          f"{sum(a['lcDiffers'] for a in arts)} articles and {sum(a['lcDiffers'] for a in scheds)} schedules differ, "
           f"{os.path.getsize(os.path.join(dst, 'articles.json')) // 1024} KB")
 
 

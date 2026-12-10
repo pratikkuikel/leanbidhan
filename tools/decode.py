@@ -49,7 +49,8 @@ def glyph_map(buf):
     return {g: v.replace("\u094D\u094D\u0930", "\u094D\u0930\u094D") for g, v in m.items()}
 
 PHOOK = "\uE001"   # the hook from Preeti that turns a Kalimati प into फ
-PREETI = {"m": PHOOK, "«": "्र", "¥": "र्‍", "–": "–", ",": ",", "(": "(", " ": " "}
+# Preeti draws ‘ as a closing quotation mark (the Second Amendment ends its quoted schedule with it)
+PREETI = {"m": PHOOK, "«": "्र", "¥": "र्‍", "–": "–", ",": ",", "(": "(", " ": " ", "‘": "”"}
 
 def reorder(toks):
     """toks: decoded glyph strings in visual order -> logical order."""

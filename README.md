@@ -13,13 +13,16 @@ a search that finds nothing is a proof that the words are nowhere in it.
 ## What is checked so far
 
 - **The preamble and all 308 articles**, in 35 Parts, from the Word file of the text as promulgated.
+- **The nine schedules** (अनुसूची) from the same file: the flag, the anthem, the emblem, the provinces and
+  their districts, and the five lists of powers.
 - **The First Amendment (2072)** as four edits, read from the Act: 42(1), 84(1)(क), 286(5) and 286(6).
   With them, the 2072 text becomes the Ministry of Law's current text in every article
   (`constitution_ok`, one theorem per Part).
-- **The Second Amendment (2077)** replaces Schedule 3, the national emblem. The schedules are not replayed
-  yet, so it is recorded but has no edits.
+- **The Second Amendment (2077)** as one edit, read from the Act: it replaces Schedule 3, the national emblem.
+  With it, the 2072 schedules become the Ministry of Law's current ones (`schedules_ok`). The new Schedule 3
+  has the old one's words: what changed is the emblem's picture, which Lean does not read.
 - **The Law Commission's edition** (Unicode, Bhadra 2081) is compared with the law. Its letters differ in the
-  preamble and 62 articles (`lc_differs`).
+  preamble, 61 articles (`lc_differs`) and all nine schedules (`lcSchedules_differs`).
 
 ## What it found
 
@@ -31,6 +34,11 @@ In [`Leanbidhan/Findings.lean`](Leanbidhan/Findings.lean), checked by the kernel
 - **The First Amendment misquotes Article 84.** Section 3 replaces “भूगोल र जनसंख्याको आधारमा”. The 2072 text
   says "भूगोल र जनसंख्या आधारमा", without "को".
 - **The Law Commission's Article 42(1) is not the Act's wording**: "राज्यको निकायमा" for the Act's "राज्यका निकायमा".
+- **The Law Commission's national anthem loses a dot**: Schedule 2 opens "सयौं थुँगा फूलका" in the law and
+  "सयौ थुँगा फूलका" in its edition. Its Schedule 6 also gives the provinces' first power as
+  "प्रदेशको प्रहरी प्रशासन" for the law's "प्रदेश प्रहरी प्रशासन".
+- **The Second Amendment changed a picture, not words.** The Schedule 3 it puts in has the letters of the
+  Schedule 3 of 2072 (`second_amendment_same_words`); the new emblem carries the map of Nepal adopted in 2077.
 - **The Law Commission respelled the Constitution** (संकटकाल → सङ्कटकाल and about 90 more), and turned
   "लैंगिक" into "लैंङ्गिक" 11 times.
 
@@ -92,8 +100,9 @@ The source PDFs and Word files are not in git. Download them from the addresses 
   the printed page.
 - The Nepal Gazette (राजपत्र) is the final word, and it has not been consulted yet. All the texts here are the
   Ministry of Law's and the Law Commission's.
-- The schedules are not replayed.
-- Spacing is not compared, only letters.
+- Pictures are not compared. Schedule 3 is the national emblem, a picture with a note under it: Lean
+  checks the note's words, not the picture the Second Amendment replaced.
+- Spacing is not compared, only letters, and a dash typed as - counts as –.
 - The proofs are about words. They do not say what a court would hold.
 
 This is not an official text and not legal advice.

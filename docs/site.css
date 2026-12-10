@@ -140,6 +140,11 @@ code { font: 0.92em/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:
 .side { background: var(--surface); padding: 20px 24px 22px; }
 .side-label { font-size: var(--step-small); color: var(--muted); }
 .side-text { margin-top: 6px; font: 500 var(--step-lead)/1.55 var(--deva); }
+/* the national emblem, before and after the Second Amendment: in a finding and in Schedule 3 of the reader */
+.emblems figure { margin: 0; background: var(--surface); padding: 20px 24px 18px; }
+.emblems img { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto 14px; }
+.emblems figcaption { font: 400 var(--step-small)/1.4 var(--sans); color: var(--muted); }
+.reading .emblems { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 28px; }
 .finding-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
 .finding-links a { font-weight: 500; text-decoration: none; color: var(--ink); }
 .finding-links a:hover { color: var(--accent); }
