@@ -1,9 +1,10 @@
-# Leanbidhan (लीनबिधान)
+# Sambidhancheck
 
-The Constitution of Nepal and its amendments, as code that Lean, a proof checker, can check.
-*Lean* + *बिधान* (constitution).
+The Constitution of Nepal and its amendments, replayed letter by letter and compared with the official
+texts. *Sambidhan* (संविधान) is Nepali for constitution. The checks are written in Lean, a proof checker.
+The project was first called Leanbidhan, and the Lean library keeps that name (`Leanbidhan/`).
 
-**Website, with a reader for every article:** https://pratikkuikel.github.io/leanbidhan/
+**Website, with a reader for every article:** https://pratikkuikel.github.io/sambidhancheck/
 
 The text promulgated on 3 Asoj 2072 is replayed through every amendment, edit by edit. Lean checks that each
 edit finds the exact words it takes out, and that the result is today's text, letter for letter. Then the

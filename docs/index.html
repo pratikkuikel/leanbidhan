@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<title>Leanbidhan: Nepal's Constitution, checked in Lean</title>
-<meta name="description" content="The Constitution of Nepal 2072 replayed through its amendments in Lean, a proof checker, letter by letter, with the places where official editions differ from the law.">
+<title>Sambidhancheck: Nepal's Constitution, checked</title>
+<meta name="description" content="The Constitution of Nepal 2072 replayed through both amendments letter by letter, and compared with the official editions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Mukta:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=9a26330278">
+<link rel="stylesheet" href="site.css?v=62c9bd3aaa">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
 <header class="bar">
-  <a class="wordmark" href="#top">Leanbidhan <span lang="ne">लीनबिधान</span></a>
+  <a class="wordmark" href="#top">Sambidhancheck</a>
   <nav class="links" id="links" aria-label="Sections">
     <a href="#findings">Findings</a>
     <a href="#reader">Reader</a>
     <a href="#how">How it works</a>
     <a href="#questions">Questions</a>
-    <a href="https://github.com/pratikkuikel/leanbidhan">GitHub</a>
+    <a href="https://github.com/pratikkuikel/sambidhancheck">GitHub</a>
   </nav>
   <button class="menu-word" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <a class="button" href="#reader"><span class="long">Open the reader</span><span class="short">Reader</span></a>
@@ -37,8 +37,8 @@
     <img class="frame" src="assets/hero-2081.jpg" width="1529" height="1673" alt="The same first page in the Law Commission's edition of 2081, listing both amendments." loading="lazy">
   </figure>
   <div class="hero-text">
-    <h1 id="title"><span>Nepal's Constitution,</span> <span>checked in Lean</span></h1>
-    <p class="standfirst">Leanbidhan replays the Constitution of 2072 through both amendments in Lean, a proof checker, letter by letter. The Ministry of Law's text matches; the Law Commission's differs, mostly in spelling.</p>
+    <h1 id="title"><span>Nepal's Constitution,</span> <span>checked</span></h1>
+    <p class="standfirst">Sambidhancheck replays the Constitution of 2072 through both amendments, letter by letter, and compares the result with the published texts. The Ministry of Law's text matches; the Law Commission's differs, mostly in spelling.</p>
     <p class="hero-caption" id="hero-caption"><span data-caption>Page one, as promulgated on 3 Asoj 2072.</span></p>
   </div>
   <div class="hero-cards">
@@ -115,7 +115,7 @@
 <section class="findings" id="findings" aria-labelledby="findings-title">
   <div class="findings-head" data-rise>
     <h2 id="findings-title">What the texts show</h2>
-    <p>The Ministry of Law's current text is the 2072 text with both amendments made, letter for letter. The differences below are small: one clause worded differently, a slip in an Act, a few words and spelling. They rest on the Ministry's and the Commission's PDFs, not on <a href="#gazette">the Gazette</a>. Each is in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">FINDINGS.md</a> with its page numbers; all but the last are also theorems in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>. <del>Struck</del> words are the law's; <ins>underlined</ins> words are not.</p>
+    <p>The Ministry of Law's current text is the 2072 text with both amendments made, letter for letter. The differences below are small: one clause worded differently, a slip in an Act, a few words and spelling. They rest on the Ministry's and the Commission's PDFs, not on <a href="#gazette">the Gazette</a>. Each is in <a href="https://github.com/pratikkuikel/sambidhancheck/blob/main/FINDINGS.md">FINDINGS.md</a> with its page numbers; all but the last are also theorems in <a href="https://github.com/pratikkuikel/sambidhancheck/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>. <del>Struck</del> words are the law's; <ins>underlined</ins> words are not.</p>
   </div>
   <div class="finding-list">
     <article class="finding" id="finding-286" data-rise>
@@ -252,7 +252,7 @@
     </form>
   </div>
   <article class="reading" id="reading" aria-live="polite">
-    <noscript><p>The reader needs JavaScript. The texts it shows are in <a href="https://github.com/pratikkuikel/leanbidhan/tree/main/data">the repository's data folder</a>.</p></noscript>
+    <noscript><p>The reader needs JavaScript. The texts it shows are in <a href="https://github.com/pratikkuikel/sambidhancheck/tree/main/data">the repository's data folder</a>.</p></noscript>
     <p class="reading-note" data-loading>Loading the Constitution…</p>
   </article>
 </section>
@@ -287,7 +287,7 @@
     <p><strong>What exactly is proved?</strong> That the 2072 text, with each of the amendments' edits made where it says, is the Ministry of Law's current text, letter for letter, in the preamble, all 308 articles and the nine schedules. And that each finding's words are, or are not, in the article on that day.</p>
     <p><strong>What is not proved?</strong> That the texts are what the PDFs say. The decoder and the comparisons it prints do that, and the main findings were checked against images of the printed pages.</p>
     <p><strong>Why Nepali and not English?</strong> The Nepali text is the law. The Law Commission's English translation is kept in the repository for reading only.</p>
-    <p><strong>Where do the texts come from?</strong> The Ministry of Law, Justice and Parliamentary Affairs: the 2072 text as a Word file and a PDF, both amendment Acts, and two consolidated texts. And the Nepal Law Commission's Unicode edition of Bhadra 2081. Each file's address and sha256 are in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/sources/MANIFEST.json">sources/MANIFEST.json</a>.</p>
+    <p><strong>Where do the texts come from?</strong> The Ministry of Law, Justice and Parliamentary Affairs: the 2072 text as a Word file and a PDF, both amendment Acts, and two consolidated texts. And the Nepal Law Commission's Unicode edition of Bhadra 2081. Each file's address and sha256 are in <a href="https://github.com/pratikkuikel/sambidhancheck/blob/main/sources/MANIFEST.json">sources/MANIFEST.json</a>.</p>
     <p><strong>Why are spaces ignored?</strong> PDFs do not record where words end, so the same words come out spaced differently. Lean compares letters with the spaces taken out, and proves that this takes out spaces and nothing else. A dash typed as - is read as the Constitution's –.</p>
     <p id="gazette"><strong>Has the Gazette been checked?</strong> No. The Nepal Gazette (<span lang="ne">राजपत्र</span>) prints the law as enacted; the findings rest on the Ministry's and the Law Commission's PDFs instead. Two issues would settle four of them: the extraordinary issue of Falgun 2072 with the First Amendment, for Articles 42, 84 and 286, and that of Asar 2077 with the Second, for its date. Neither is online yet. The Department of Printing is moving its old Gazettes to <a href="https://dop.gov.np/pages/nepal-gazette-collection-main-table-of-contents-book/">dop.gov.np</a>, where 2072 and 2077 are still empty, and its old site, rajpatra.dop.gov.np, did not answer in December 2026.</p>
     <p><strong>What about the Second Amendment?</strong> It replaced Schedule 3, the national emblem. Lean replays it like the First: the schedule it puts in has the words of 2072, so what changed is the picture, which Lean cannot read. Both pictures are in the reader, in Schedule 3.</p>
@@ -300,15 +300,15 @@
 </main>
 
 <footer class="close">
-  <a class="close-line" href="https://github.com/pratikkuikel/leanbidhan">Read the source on GitHub <span aria-hidden="true">→</span></a>
+  <a class="close-line" href="https://github.com/pratikkuikel/sambidhancheck">Read the source on GitHub <span aria-hidden="true">→</span></a>
   <div class="close-cols">
     <div class="close-about">
-      <p class="close-name">Leanbidhan <span lang="ne">लीनबिधान</span></p>
-      <p>The Constitution of Nepal 2072 and its amendments, checked in Lean 4. Code and proofs under Apache 2.0; the Constitution's text is the Government of Nepal's. Not an official text, and not legal advice.</p>
+      <p class="close-name">Sambidhancheck</p>
+      <p>The Constitution of Nepal 2072 and its amendments, replayed and compared, with the checks written in Lean 4. Code and proofs under Apache 2.0; the Constitution's text is the Government of Nepal's. Not an official text, and not legal advice.</p>
     </div>
     <nav class="close-nav" aria-label="More">
-      <a href="https://github.com/pratikkuikel/leanbidhan#readme">README</a>
-      <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">Findings</a>
+      <a href="https://github.com/pratikkuikel/sambidhancheck#readme">README</a>
+      <a href="https://github.com/pratikkuikel/sambidhancheck/blob/main/FINDINGS.md">Findings</a>
       <a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a>
       <a href="#top">Back to top</a>
     </nav>
@@ -319,6 +319,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=4ee46102cb" defer></script>
+<script src="site.js?v=4283bdb527" defer></script>
 </body>
 </html>

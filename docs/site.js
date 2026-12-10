@@ -1,4 +1,4 @@
-// Leanbidhan: the project page. Hero crossfade, entrances, the menu, and the reader of every article and schedule.
+// Sambidhancheck: the project page. Hero crossfade, entrances, the menu, and the reader of every article and schedule.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, el = document) => el.querySelector(s);
