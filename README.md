@@ -100,8 +100,9 @@ The source PDFs and Word files are not in git. Download them from the addresses 
 - Lean checks the texts against each other. It does not check that they are what the PDFs say: the
   decoder and the comparisons it prints do that, and the main findings were checked against images of
   the printed page.
-- The Nepal Gazette (राजपत्र) is the final word, and it has not been consulted yet. All the texts here are the
-  Ministry of Law's and the Law Commission's.
+- The Nepal Gazette (राजपत्र) is the final word, and it has not been consulted: its 2072 and 2077 issues are not
+  online yet ([FINDINGS.md](FINDINGS.md#not-yet-checked-against-the-gazette) says which issues and where they
+  should be). All the texts here are the Ministry of Law's and the Law Commission's.
 - Pictures are not compared. Schedule 3 is the national emblem, a picture with a note under it: Lean
   checks the note's words, not the picture the Second Amendment replaced.
 - Spacing is not compared, only letters, and a dash typed as - counts as –.

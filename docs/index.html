@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Mukta:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=c5972541c3">
+<link rel="stylesheet" href="site.css?v=9a26330278">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -115,7 +115,7 @@
 <section class="findings" id="findings" aria-labelledby="findings-title">
   <div class="findings-head" data-rise>
     <h2 id="findings-title">What the texts show</h2>
-    <p>The Ministry of Law's current text is the 2072 text with both amendments made, letter for letter. The differences below are small: one clause worded differently, a slip in an Act, a few words and spelling. Each is in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">FINDINGS.md</a> with the pages it rests on; all but the last are also theorems in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>. <del>Struck</del> words are the law's; <ins>underlined</ins> words are not.</p>
+    <p>The Ministry of Law's current text is the 2072 text with both amendments made, letter for letter. The differences below are small: one clause worded differently, a slip in an Act, a few words and spelling. They rest on the Ministry's and the Commission's PDFs, not on <a href="#gazette">the Gazette</a>. Each is in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/FINDINGS.md">FINDINGS.md</a> with its page numbers; all but the last are also theorems in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/Leanbidhan/Findings.lean">Findings.lean</a>. <del>Struck</del> words are the law's; <ins>underlined</ins> words are not.</p>
   </div>
   <div class="finding-list">
     <article class="finding" id="finding-286" data-rise>
@@ -213,7 +213,7 @@
           <div class="side"><p class="side-label">The Act</p><p class="side-text" lang="ne">२०७७।०३।<del>१८</del></p></div>
           <div class="side"><p class="side-label">The Law Commission's table</p><p class="side-text" lang="ne">२०७७।०३।<ins>०४</ins></p></div>
         </div>
-        <p class="finding-links"><a href="#questions">Where the texts come from →</a><span>Not in Lean: it needs the Gazette</span></p>
+        <p class="finding-links"><a href="#gazette">About the Gazette →</a><span>Not in Lean: it needs the Gazette</span></p>
       </div>
     </article>
   </div>
@@ -287,7 +287,7 @@
     <p><strong>Why Nepali and not English?</strong> The Nepali text is the law. The Law Commission's English translation is kept in the repository for reading only.</p>
     <p><strong>Where do the texts come from?</strong> The Ministry of Law, Justice and Parliamentary Affairs: the 2072 text as a Word file and a PDF, both amendment Acts, and two consolidated texts. And the Nepal Law Commission's Unicode edition of Bhadra 2081. Each file's address and sha256 are in <a href="https://github.com/pratikkuikel/leanbidhan/blob/main/sources/MANIFEST.json">sources/MANIFEST.json</a>.</p>
     <p><strong>Why are spaces ignored?</strong> PDFs do not record where words end, so the same words come out spaced differently. Lean compares letters with the spaces taken out, and proves that this takes out spaces and nothing else. A dash typed as - is read as the Constitution's –.</p>
-    <p><strong>Has the Gazette been checked?</strong> Not yet. The Nepal Gazette (<span lang="ne">राजपत्र</span>) is the final word on the text, and three of the findings wait on it.</p>
+    <p id="gazette"><strong>Has the Gazette been checked?</strong> No. The Nepal Gazette (<span lang="ne">राजपत्र</span>) prints the law as enacted; the findings rest on the Ministry's and the Law Commission's PDFs instead. Two issues would settle four of them: the extraordinary issue of Falgun 2072 with the First Amendment, for Articles 42, 84 and 286, and that of Asar 2077 with the Second, for its date. Neither is online yet. The Department of Printing is moving its old Gazettes to <a href="https://dop.gov.np/pages/nepal-gazette-collection-main-table-of-contents-book/">dop.gov.np</a>, where 2072 and 2077 are still empty, and its old site, rajpatra.dop.gov.np, did not answer in December 2026.</p>
     <p><strong>What about the Second Amendment?</strong> It replaced Schedule 3, the national emblem. Lean replays it like the First: the schedule it puts in has the words of 2072, so what changed is the picture, which Lean cannot read. Both pictures are in the reader, in Schedule 3.</p>
     <p><strong>Is this the official text?</strong> No. It is not an official text and not legal advice. The proofs are about words, not about what a court would hold.</p>
     <p><strong>Can I check it myself?</strong> Yes. Clone the repository, install elan, run <code>lake build</code>, then <code>bash tools/audit.sh</code>, which fails on any unfinished proof or any axiom beyond Lean's standard three.</p>

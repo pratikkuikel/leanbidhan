@@ -98,7 +98,21 @@ The rest is spelling and layout:
 - Schedule 6, item 20: the comma after "यातायात" is dropped;
 - Schedule 4 sets Provinces 5, 6 and 7 side by side where the law sets two in a row, so the heading "प्रदेश नं. ७" comes earlier in reading order. Same words, different order.
 
+## Not yet checked against the Gazette
+
+Every text here is the Ministry of Law's or the Law Commission's. The Nepal Gazette (राजपत्र) prints the law as enacted, and two of its issues would settle findings 1, 2, 6 and 7:
+
+| Gazette issue | Settles |
+|---|---|
+| Extraordinary issue (अतिरिक्ताङ्क) of Falgun 2072, around 2072/11/16, with the First Amendment | 1 (Article 286(5)), 2 (Article 42(1)), 6 (the Article 84 quote) |
+| Extraordinary issue of Asar 2077, with the Second Amendment | 7 (2077/03/04 or 2077/03/18) |
+
+Neither is online, as of 10 December 2026:
+
+- The Department of Printing's Gazette index, https://dop.gov.np/pages/nepal-gazette-collection-main-table-of-contents-book/, lists every year from 2008 to 2083. Its own note says Gazettes from 2008 to 2082 are still being moved to the new site. For 2080 to 2083 the issues are on dop.gov.np. The pages for 2072 and 2077 there (`/category/Ari-2072/`, `/category/Ari-2077/` and the numbered issues) exist but are empty, and a search for संविधान संशोधन finds nothing. A scan of the site's numbered pages found none from 2072 or 2077, though the scan was not complete.
+- For 2079 and earlier the index links to the old site, `http://rajpatra.dop.gov.np/welcome/list_by_type/{0 or 1}/YYYY` (0 for extraordinary issues, 1 for numbered ones). The name resolves, but every connection timed out, from browsers and from curl. It may be down, or reachable only from inside Nepal.
+
 ## Still to do
 
-- Get the Nepal Gazette (राजपत्र) originals, to settle findings 1, 2, 6 and 7.
+- Get the two Gazette issues above, from the Department of Printing or once dop.gov.np has them, to settle findings 1, 2, 6 and 7.
 - Read the differences in finding 4 one by one.
