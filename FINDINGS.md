@@ -1,0 +1,74 @@
+# Findings so far (10 December 2026)
+
+Each item was found by comparing decoded texts (`tools/extract.py`, `tools/amendments.py`, `tools/compare.py`). Items marked **seen on page** were also checked against a rendered image of the PDF. Items marked **in Lean** are also theorems in `Leanbidhan/Findings.lean`, checked by Lean's kernel against the texts in `Leanbidhan/Const` and `Leanbidhan/Editions`.
+
+## Sources
+
+All in `sources/`, with address and sha256 in `sources/MANIFEST.json`.
+
+| Document | Copies |
+|---|---|
+| Constitution as promulgated, 2072/06/03 | Ministry of Law Word file (clean Unicode) and PDF |
+| First Amendment, 2072 | Ministry of Law PDF |
+| Second Amendment, 2077 | Ministry of Law Word file and PDF (Preeti) |
+| Text after the First Amendment, 2073 | Ministry of Law PDF |
+| Today's text | Ministry of Law PDF; Law Commission PDF (Unicode edition, Bhadra 2081) |
+
+The two copies of the original agree on all 308 articles, apart from the dotted circles in finding 5.
+
+**The Ministry of Law's texts are consistent.** The 2072 text with the First Amendment's four edits gives the Ministry's 2073 consolidated text and its current text, letter for letter, in all 308 articles and the preamble. In Lean: `constitution_ok`.
+
+## 1. The Law Commission prints an Article 286(5) that no one enacted. Seen on page; in Lean.
+
+The Law Commission's current text (PDF pages 153–154) prints:
+
+> (५) निर्वाचन क्षेत्र निर्धारण आयोगले यस धारा बमोजिम निर्वाचन क्षेत्र निर्धारण गर्दा जनसंख्या र भूगोललाई प्रतिनिधित्वको आधार मानी देहाय बमोजिम गर्नेछः– (क) मुख्य रुपमा जनसंख्यालाई आधार मानी … (ख) … यो संविधान प्रारम्भ हुँदाका बखत कायम रहेका जिल्लामा कम्तीमा एक निर्वाचन क्षेत्र रहने गरी ।
+
+Its footnote says "पहिलो संशोधनद्वारा संशोधित" (amended by the First Amendment). But section 4(1) of the First Amendment Act puts in:
+
+> (५) निर्वाचन क्षेत्र निर्धारण आयोगबाट यस धारा बमोजिम निर्वाचन क्षेत्र निर्धारण गर्दा धारा ८४ को उपधारा (१) को खण्ड (क) को अधीनमा रही प्रतिनिधित्वको लागि जनसंख्यालाई मुख्य र भूगोललाई दोस्रो आधार मानी संघीय कानून बमोजिम प्रदेशमा निर्वाचन क्षेत्र निर्धारण गरिनेछ र प्रदेशभित्र रहेका प्रत्येक जिल्लामा कम्तीमा एक निर्वाचन क्षेत्र रहनेछन् ।
+
+In Lean: `Findings.not_in_2072`, `Findings.not_after_first` and `Findings.lc_lacks_enacted_286`.
+
+The 2072 original was different again. The Ministry of Law's consolidated texts (2073, and today's) both match the Act. The Law Commission's wording may come from the amendment bill as first tabled. That is a guess: it still needs checking against the Gazette and Parliament's record of the bill.
+
+## 2. The Law Commission's Article 42(1) is not the Act's wording. In Lean.
+
+The Act says "जनजाती, मधेशी, थारु … रुपले … **राज्यका** निकायमा". The Law Commission prints "जनजाति, मधेसी, थारू … रूपले … **राज्यको** निकायमा". Its Article 84(1)(क) also drops "का" from "विशिष्टताका आधारमा". In Lean: `Findings.lc_42_reads` and `Findings.act_42_reads`.
+
+## 3. The Law Commission respelled the Constitution. In Lean, as a list of articles.
+
+There are 91 changes in 49 articles, none of them made by any amendment. ं before क/ख/ग/घ becomes ङ्: संकटकाल → सङ्कटकाल, अपांगता → अपाङ्गता, लिंग → लिङ्ग, मूल्यांकन → मूल्याङ्कन. It is the same word in a different spelling, but it is not the enacted text.
+
+One conversion went wrong: **लैंगिक → "लैंङ्गिक"**, 11 times, including in the preamble and Article 42. The correct form would be लैङ्गिक.
+
+Counting findings 1 to 4 together, the Law Commission's letters differ from the law in the preamble and 62 articles: 8, 9, 12, 14, 17, 18, 19, 26, 28, 30, 31, 38, 39, 42, 43, 50, 51, 54, 56, 62, 67, 70, 76, 84, 85, 86, 104, 113, 123, 130, 140, 141, 149, 164, 176, 177, 211, 238, 240, 241, 242, 243, 245, 246, 248, 250, 251, 252, 253, 255, 256, 258, 259, 267, 268, 273, 275, 283, 286, 293, 296, 297. In Lean: `lc_differs`, checked one Part at a time.
+
+## 4. Other differences between the two current texts, still to read one by one
+
+For example: "मन्त्रिपरिषद्गठन" → "मन्त्रिपरिषद गठन", "तर" → "र", "आयोगबाट" → "आयोगले", "अर्को" → "अर्का", "(८)" → "८)". There are 53 such changes in 28 articles (`tools/compare.py`).
+
+## 5. Malformed characters in the official files
+
+- **Dotted circles (◌) in the original's PDF:** printed in 12 articles (30, 51, 62, 67, 76, 90, 104, 113, 141, 157, 164, 246), caused by typing slips such as "हुुनेछ" and "रहेकोे".
+- **Typos in the Law Commission's text:**
+  - "दुव्र्यवहार" for दुर्व्यवहार, and "व्यासाद्र्धले" for व्यासार्द्धले (5 times, Schedule 1). Seen on page.
+  - "लार्ई" and "पुर्यार्इ": ा + र् + इ typed to look like "ाई".
+  - "कार्र्यमा", with the reph doubled.
+- The heading of Article 135 has no full stop after the number.
+
+## 6. The First Amendment misquotes Article 84. In Lean.
+
+Section 3 of the First Amendment Act replaces, in Article 84(1)(क), the words “भूगोल र जनसंख्याको आधारमा”. The 2072 text says "भूगोल र जनसंख्या आधारमा", without "को". The words the Act quotes are not in the article at all. The Ministry's later texts show the replacement made anyway, so the history takes out the words that were actually there (`MISQUOTED` in `tools/amendments.py`).
+
+In Lean: `Findings.first_amendment_misquotes_84` (the Act's words are nowhere in Article 84 the day before) and `Findings.what_84_said`.
+
+## 7. The official sources disagree on dates
+
+The Second Amendment's own text says "राजपत्रमा प्रकाशित मिति २०७७।०३।१८". The Law Commission's table gives "प्रमाणीकरण र प्रकाशन मिति २०७७।०३।०४".
+
+## Still to do
+
+- Get the Nepal Gazette (राजपत्र) originals, to settle findings 1, 2, 6 and 7.
+- Compare the schedules, which are tables, and replay the Second Amendment (Schedule 3).
+- Read the differences in finding 4 one by one.

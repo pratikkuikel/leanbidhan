@@ -1,0 +1,7 @@
+.lake/
+.venv/
+__pycache__/
+sources/**/*.pdf
+sources/**/*.doc
+sources/**/*.docx
+extract/

@@ -1,0 +1,81 @@
+[
+ {
+  "file": "sources/lawcommission/constitution-ne-2081.pdf",
+  "url": "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%95%E0%A5%8B%20%E0%A4%B8_%E0%A4%82%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BE%E0%A4%A8%20unicode%20%E0%A4%AD%E0%A4%BE%E0%A4%A6%E0%A5%8D%E0%A4%B0%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A7_mtbuyjt.pdf",
+  "what": "नेपालको संविधान, Nepal Law Commission consolidated Nepali text with the First (2072) and Second (2077) Amendments, Unicode edition of Bhadra 2081. The target text.",
+  "bytes": 3209892,
+  "sha256": "5110a034bd4e37d5970a9515a4f9d937614b47509082642542aa3c004d1ff6b4",
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "sources/lawcommission/constitution-en-2nd-amd.pdf",
+  "url": "https://giwmscdnone.gov.np/media/files/Constitution%20of%20Nepal%20(2nd%20amd.%20English)_xf33zb3.pdf",
+  "what": "The Constitution of Nepal, Nepal Law Commission English translation with the Second Amendment. For reading only; not checked.",
+  "bytes": 3869599,
+  "sha256": "13e93bd7caf254c49229b09bf8b3a9ca8f7d4d8a2c5cc1c077150f553cab2176",
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "sources/moljpa/1-original-2072.docx",
+  "url": "https://www.moljpa.gov.np/public/uploads/नेपालको संविधान (जारी हुँदाको).docx",
+  "listed_at": "https://www.moljpa.gov.np/constitution-detail/389",
+  "what": "Constitution of Nepal as promulgated (जारी हुँदाको), 2072/06/03. Ministry of Law, Word file, Unicode Kalimati. Starting text.",
+  "bytes": 296492,
+  "sha256": "667735a738bd9c4b42997015b8dbaa309198f50534bbb40441b2f9de02b715ef",
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "sources/moljpa/1-original-2072.pdf",
+  "url": "https://www.moljpa.gov.np/public/uploads/f33e852c-56a6-41a7-8864-faccf56a4dee.pdf",
+  "listed_at": "https://www.moljpa.gov.np/constitution-detail/389",
+  "what": "Same, PDF. Second copy of the starting text.",
+  "bytes": 4232064,
+  "sha256": "c35127df68246618e097bc4c41d16a92cbb94acea307d4c9ded3d83df98ef6f7",
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "sources/moljpa/2-first-amendment-2072.pdf",
+  "url": "https://www.moljpa.gov.np/public/uploads/c2cb256b-c748-4fc3-8e5c-ef08b94f0560.pdf",
+  "listed_at": "https://www.moljpa.gov.np/constitution-detail/389",
+  "what": "नेपालको संविधान (पहिलो संशोधन), २०७२, Gazette 2072/11/16. Ministry of Law. Four edits: 42(1), 84(1)(क), 286(5), 286(6).",
+  "bytes": 149725,
+  "sha256": "3c9f52a7f525ef433f23a8aa818ba2492c9cffdeaa350bbd346c853e618073c2",
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "sources/moljpa/3-consolidated-after-first.pdf",
+  "url": "https://www.moljpa.gov.np/public/uploads/becfcc6f-4354-41a4-aaa3-f9ac6a2d1706.pdf",
+  "listed_at": "https://www.moljpa.gov.np/constitution-detail/389",
+  "what": "Constitution with the First Amendment (2073). Ministry of Law. Intermediate check.",
+  "bytes": 4253454,
+  "sha256": "e07e055d4147ddc9305523e1de0996be4671e3de12f7c5aeb313c6180d187044",
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "sources/moljpa/4-second-amendment-2077.pdf",
+  "url": "https://www.moljpa.gov.np/public/uploads/0e62c905-62a5-45ec-8f56-590ba2f79ea4.pdf",
+  "listed_at": "https://www.moljpa.gov.np/constitution-detail/389",
+  "what": "नेपालको संविधान (दोस्रो संशोधन), २०७७. Ministry of Law, PDF in Preeti. Replaces Schedule 3 (national emblem).",
+  "bytes": 260568,
+  "sha256": "c954bdc45934e3367ef4f82462b4a0f190b77eb62b5aa7ba587ec99e572a6ce4",
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "sources/moljpa/5-consolidated-after-second.doc",
+  "url": "https://www.moljpa.gov.np/public/uploads/५. नेपालको संविधान दोस्रो संशोधन समेत मिलाईएको.doc",
+  "listed_at": "https://www.moljpa.gov.np/constitution-detail/389",
+  "what": "Listed as the consolidated text after the Second Amendment; actually the Second Amendment Act (2 pages), Word, Unicode.",
+  "bytes": 194560,
+  "sha256": "3ecac28dee4047d39b3399ca14dd849b7a1956a3ff6f5862e5df143eb2daeccc",
+  "fetched": "2026-12-10"
+ },
+ {
+  "file": "sources/moljpa/5-consolidated-after-second.pdf",
+  "url": "https://www.moljpa.gov.np/public/uploads/2f6eae19-1c40-40be-ac6b-f110bc3ead33.pdf",
+  "listed_at": "https://www.moljpa.gov.np/constitution-detail/389",
+  "what": "Constitution with the First and Second Amendments. Ministry of Law. Second witness of today's text.",
+  "bytes": 4135376,
+  "sha256": "8f6f732a623c516294e48dc474bc3979e5ffa6ce8721daad8b267e9a028afb28",
+  "fetched": "2026-12-10"
+ }
+]

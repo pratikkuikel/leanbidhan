@@ -1,0 +1,11 @@
+Leanbidhan
+
+The kernel in Leanbidhan/Kernel (Text, Syntax, History, Cite, Search) is adapted from Leanvidhan
+(https://github.com/Kuberwastaken/leanvidhan), Copyright 2026 Kuber Mehta, licensed under the Apache
+License, Version 2.0. Each adapted file says so at its top and lists what was changed. `Text.squeeze`
+and its proof, the Nepali dates and sources, and everything outside Leanbidhan/Kernel are new.
+
+This project's code and proofs are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The text of the Constitution of Nepal and of its amendments is the work of the Government of Nepal. It is
+reproduced from the sources listed in sources/MANIFEST.json, and this licence does not cover it.
