@@ -143,7 +143,7 @@
   }));
 
   const opened = fromHash();
-  fetch("data/articles.json").then(r => r.json()).then(d => {
+  fetch("data/articles.json?v=c2ca6a3dac").then(r => r.json()).then(d => {
     data = d; d.articles.forEach(a => byN.set(a.n, a));
     for (const p of d.parts) {
       const o = el("option"); o.value = p.n;

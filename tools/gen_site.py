@@ -1,4 +1,5 @@
-"""Write docs/data/articles.json, the data behind the reader on the project's web page.
+"""Write docs/data/articles.json, the data behind the reader on the project's web page, and stamp the page's
+addresses for its script, styles and data with their hashes (`--stamp` does only that).
 
     .venv/bin/python tools/gen_site.py
 
@@ -133,5 +134,26 @@ def main():
           f"{os.path.getsize(os.path.join(dst, 'articles.json')) // 1024} KB")
 
 
+
+def stamp():
+    """Put each file's hash in the address the page loads it from (site.js?v=…), so a browser never runs
+    a new page with the script, styles or data it cached from an older one. Run after any change in docs/."""
+    import hashlib, re
+    docs = os.path.join(ROOT, "docs")
+    h = lambda name: hashlib.sha256(open(os.path.join(docs, name), "rb").read()).hexdigest()[:10]
+    def put(name, ref, v):
+        path = os.path.join(docs, name); t = open(path).read()
+        t2, k = re.subn(re.escape(ref) + r"(\?v=\w+)?(?=\")", f"{ref}?v={v}", t)
+        assert k == 1, (name, ref, k)
+        open(path, "w").write(t2)
+    put("site.js", "data/articles.json", h("data/articles.json"))   # the data first: it changes the script
+    put("index.html", "site.js", h("site.js"))
+    put("index.html", "site.css", h("site.css"))
+    print("stamped: site.js", h("site.js"), "site.css", h("site.css"), "articles.json", h("data/articles.json"))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--stamp" not in sys.argv:   # --stamp: the page changed but the data did not
+        main()
+    stamp()

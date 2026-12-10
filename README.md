@@ -78,7 +78,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python tools/extract.py      # sources/ -> data/: decode, split, compare
 .venv/bin/python tools/amendments.py   # data/amendments.json: the edits, read from the Acts
 .venv/bin/python tools/gen_lean.py     # data/ -> Leanbidhan/Const, Leanbidhan/Editions
-.venv/bin/python tools/gen_site.py     # data/ -> docs/data/articles.json, for the website's reader
+.venv/bin/python tools/gen_site.py     # data/ -> docs/data/articles.json for the reader; stamps the page (--stamp: only that)
 lake build
 bash tools/audit.sh                    # no sorry, no native_decide, only Lean's standard axioms
 ```
